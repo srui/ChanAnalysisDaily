@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每日缠论 · 2026-12-05</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b111e;color:#cdd6e6;font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1500px;margin:0 auto;padding:14px 16px 40px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+h1{font-size:19px;color:#f6465d;margin-right:auto}
+h1 small{font-size:11.5px;color:#7b8aa5;font-weight:400;margin-left:8px}
+.btn{background:#161f33;border:1px solid #2a3852;color:#cdd6e6;border-radius:7px;padding:5px 12px;cursor:pointer;font-size:13px}
+.btn:hover{border-color:#f6465d;color:#f6465d}
+.sub{font-size:12.5px;color:#8ea0bd;margin-bottom:10px;line-height:1.7}
+.sub b{color:#e8eefb}
+.sub a.back{color:#58a6ff;text-decoration:none}
+.sub a.back:hover{text-decoration:underline}
+.verdict{border-radius:10px;padding:11px 14px;font-size:13.5px;margin-bottom:12px;line-height:1.8}
+.verdict.g{background:rgba(46,189,133,.08);border:1px solid rgba(46,189,133,.35)}
+.verdict.y{background:rgba(240,185,11,.08);border:1px solid rgba(240,185,11,.35)}
+.verdict.r{background:rgba(246,70,93,.08);border:1px solid rgba(246,70,93,.35)}
+.chart-card{background:#0e1626;border:1px solid #223049;border-radius:12px;padding:8px;margin-bottom:14px;position:relative}
+svg{display:block;width:100%;height:auto;cursor:crosshair}
+.ctip{position:absolute;pointer-events:none;background:rgba(10,16,28,.95);border:1px solid #33445f;border-radius:8px;padding:7px 10px;font-size:12px;line-height:1.7;display:none;z-index:5;white-space:nowrap}
+.ctip b{color:#f0b90b}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:12px 0}
+.pcard{background:#0e1626;border:1px solid #223049;border-radius:12px;padding:13px 15px;margin-bottom:12px}
+.pcard h3{font-size:13.5px;margin-bottom:8px}
+.jrow{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed #223049;font-size:12.8px}
+.jrow:last-child{border:none}
+.jrow .v{text-align:right;color:#e8eefb}
+.g{color:#2ebd85}.r{color:#f6465d}.y{color:#f0b90b}.b{color:#58a6ff}
+.tips{margin-top:8px;padding-left:17px;font-size:12.4px;color:#aeb9cf;line-height:1.8}
+.note{margin-top:10px;font-size:11.5px;color:#66748f;line-height:1.8}
+.sec{font-size:15px;color:#f0b90b;font-weight:700;margin:20px 0 8px;padding-left:10px;border-left:3px solid #f0b90b}
+table td{border-bottom:1px solid #1a2438}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>📖 每日缠论 · 2026-12-05 <small>🚨 非农意外转负 -0.6 万 · 衰退叙事引爆全面崩盘 · BTC 41,689 新低 · 周线 -28% · 八币同步 capitulation · 周末观望 · BTC/ETH/SOL/BNB/ZEC/TAO/XAU/NEAR</small></h1>
+<span class="btn" style="cursor:default">🔒 12/05 19:52 快照</span>
+<span class="btn" style="cursor:default" id="updTag">—</span>
+</header>
+<div class="sub"><a class="back" href="../index.html">← 主页</a> ｜ 级别结论先行：<b>周K 巨阴 -28.0%（O 59,984 L 41,689 C 43,204，周成交量 287 万枚=去年 11 月以来最大）、日K 三连阴（12/03 -10.3% → 12/04 -14.0% → 12/05 -4.9% 进行中）、4h 底分型 41,689（12/05 04:00·3.44x 天量宣泄）后反弹笔至 45,904 再回落、30m 二探 41,714（高出前低 25 点=双底候选）、5m 巨中枢 20 段 [43,730~46,102] 下方运行</b>。核心定性：<b>弱非农（-0.6 万 vs 预期 +8.6 万）在加息周期晚期被定价为衰退叙事——风险资产比强数据跌得更狠；八币 07:00 同步见底=全面 capitulation，唯 XAU 3,815 新高</b>。<b>本页为快照分析，不构成执行指令。</b></div>
+<div id="verdict" class="verdict r">加载中…</div>
+
+<div class="chart-card" id="chart4h"></div>
+<div class="chart-card" id="chart30m"></div>
+<div class="chart-card" id="chart15m"></div>
+
+<div class="sec" style="color:#2ebd85;border-color:#2ebd85;font-size:17px;margin:18px 0 10px">📊 第一大块 · 技术面（缠论结构 / 多周期热力图 / 价格行为）</div>
+
+<div class="pcard" style="border-left:3px solid #f0b90b"><h3>🔥 BTC / ETH 多周期热力图（12/05 19:52 冻结快照 · 六周期 × 四指标）</h3>
+<div id="heatmapCard">计算中…</div>
+</div>
+
+<div class="pcard" style="border-left:3px solid #f6465d"><h3>📌 TL;DR（12/05 19:52 @43,205 · fapi）</h3>
+<div class="jrow"><span>级别结论</span><span class="v"><b class="r">昨日 C 剧本再度全兑现且超额：弱非农（-0.6 万）触发衰退叙事，12/05 凌晨连破 50,000→48,200，06:30~07:00 两根 30m 天量宣泄至 41,689（较昨日冻结 -21.9%）；41,689/41,714 双底仅 30m 级别候选，大级别周/日全线极端空头无背驰</b></span></div>
+<div class="jrow"><span>关键位</span><span class="v"><b>41,689（capitulation 低=全部结构锚）</b>／41,714（二探低·高出 25 点）／40,000（整数关）／44,153~45,002（15m 低位中枢）／<b>45,904（双底颈线=反弹确认线）</b>／47,457（凌晨跳水低=近阻力）／48,200（前 T2=现阻力）／50,819（旧两年低=远阻力）</span></div>
+<div class="jrow"><span>纪律</span><span class="v"><b>零动作 + 挂 41,689 / 45,904 双向预警</b>；周末流动性极薄严禁左侧抄底；下周四 03:00（北京）FOMC 议息（~94% 加息定价）+ 12/10 CPI 前零参与</span></div>
+</div>
+
+<div class="pcard"><h3>⏱ 时间线：12/04 09:04 → 12/05 19:52（非农意外转负 → 衰退叙事 → 41,689 全面 capitulation → 双底候选）</h3>
+<div style="font-size:12.5px;line-height:1.9;color:#c9d4e0">12/04 09:04 冻结 53,059 → 白天在 [50,078~53,615] 宽幅拉锯（30m 旧中枢延伸至 6 段）→ <b>21:30 美国 11 月非农意外转负：-6,000（预期 +86,000）、失业率降至 4.0%、时薪同比跌破 3%</b>——加息叙事瞬间切换为衰退叙事 → 22:00~23:30 第一波跌至 50,714 → 12/05 凌晨 02:00 破 50,000（T1 兑现）→ <b>04:00~04:30 破 48,200（T2 兑现）至 47,457</b> → <b>06:30~07:00（美东周五收盘后·流动性最薄时段）两根 30m 合计约 -7% 的天量宣泄（成交量 69,676+92,808 枚）砸至 L 41,689</b>（八币同一时刻全员见底！）→ 07:30 V 型反弹至 45,474 → 08:00 晨间高 <b>45,904</b> → 白天宽幅换手 [43,047~45,300] → 16:30 午后高点 45,400（低于晨高=反抽递降）→ <b>18:30 二次下跌笔 91,089 枚巨量回测 41,714（高出前低 25 点=双底候选）</b>→ 19:52 报 <b>43,205</b>（24h <b>-15.45%</b>）。12/04 日 K：O 52,825 H 53,615 L 41,689 C 45,474（巨阴 -14.0%，84.3 万枚）；12/05 日 K 进行中：O 45,475 H 45,904 L 41,714 现 43,200（-4.9%）。本周周 K（未收官）：O 59,984 H 61,479 L 41,689 现 43,204（<b>-28.0%</b>，周量 287 万枚≈上周 2 倍）。全币 24h：NEAR -17.40% / SOL -15.55% / BTC -15.45% / TAO -14.67% / BNB -13.96% / ZEC -13.19%（985→773 全回吐）/ ETH -12.37%；<b>XAU +3.49% 至 3,791（3,815 新高）唯逆势</b>。</div>
+</div>
+
+<details style="margin:8px 0"><summary style="cursor:pointer;padding:8px 14px;background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.3);border-radius:8px;font-size:14.5px;font-weight:600;color:#58a6ff">📖 复盘 · 12/04 三演化 · 二值打分 3✓2✗（C 剧本结果全兑现·催化错位=衰退叙事）（点击展开）</summary><div style="padding-top:6px">
+<div class="pcard"><h3>📋 打分表：12/04 最终剧本三演化（二值口径 v2）</h3>
+<table style="border-collapse:collapse;width:100%;font-size:12px">
+<tr style="color:#8ea0bd;font-size:11px"><td style="padding:5px">预判条目（出处：12/04 最终剧本）</td><td>判定标准</td><td>结果</td><td>事实</td></tr>
+<tr><td style="padding:5px">C · 方向：4h 实体收破 50,819（35%）</td><td>4h 实体收破 50,819</td><td class="g"><b>✓</b></td><td>12/05 04:00 4h 阴线 O 48,766 C 45,474 L 41,690（实体深度收破，量能 3.44x）</td></tr>
+<tr><td style="padding:5px">C · T1：触及 50,000（35%）</td><td>触及 50,000</td><td class="g"><b>✓</b></td><td>12/05 02:00 30m 跌破（L 49,316）</td></tr>
+<tr><td style="padding:5px">C · T2：触及 48,200（35%）</td><td>触及 48,200</td><td class="g"><b>✓（超额至 41,689）</b></td><td>12/05 04:00 跌破 48,200（低 47,600→47,457→最终 41,689，超预期 6,511 点）</td></tr>
+<tr><td style="padding:5px">B · 51,134~55,029 宽幅中枢延续（40% 主演化）</td><td>维持区间内</td><td class="r"><b>✗</b></td><td>维持至 12/05 01:30（约 20 小时）后凌晨向下破位</td></tr>
+<tr><td style="padding:5px">A · 非农走弱→放量破 55,127 修复（25%）</td><td>数据走弱且破 55,127</td><td class="r"><b>✗（数据 ✓ 方向 ✗）</b></td><td>非农确实走弱（-0.6 万）但价格未涨反崩（最高 53,615）——弱就业=衰退叙事</td></tr>
+</table>
+<div style="margin-top:8px;font-size:12.5px">📊 预判 <b class="g">3✓</b> <b class="r">2✗</b>（60.0%）。累计 <b class="b">62✓ 70✗（47.1%）</b>。纪律栏（不计入准确率）：<b class="g">✓ 连续第三日满分避险</b>——"非农前后不预挂市价单 + 零参与 + 挂边沿预警"，完整规避 12/04 09:04→12/05 低点 <b>-21.3%</b> 的第二波崩盘。</div>
+</div>
+<div class="pcard"><h3>⚠️ 复盘洞察：方向对但催化全错——"衰退叙事"是本轮真正的剧本（不计分）</h3>
+<div style="font-size:12.5px;line-height:1.85;color:#c9d4e0">
+<b>① 催化错位的完整链条</b>：昨日 C 剧本的触发写的是"非农强劲（>+14 万）→50bp 加息押注"，实际非农 <b>-0.6 万（意外转负）</b>——但结果（破 50,819→50,000→48,200）一分不差全部兑现。原因：<b>在加息周期晚期，弱就业不再被定价为"政策松动利好"，而是"经济衰退确认"</b>——风险资产反而跌得更狠。这正是 11/06 页教训的原话重演："弱数据=衰退叙事另一种跌法"。<b>三连崩的完整因果：12/03 加密安全恐慌（事件）→ 12/04 巨鲸+清算（资金）→ 12/05 衰退叙事（宏观）——三层驱动叠加，周线 -28%</b>。<br>
+<b>② 概率框架的边界</b>：连续两日 C 剧本（35%）结果全兑现而概率只给次高——不是概率算错，而是"恐慌续跌"在事前无法与"超跌反弹"区分时，理性只能给 35%。但<b>结构纪律（零参与+边沿预警）连续三日完整规避 -33% 累计跌幅</b>——这就是"推演给方向、纪律保性命"的分工。<br>
+<b>③ capitulation 特征清单（12/05 07:00 时点全部命中）</b>：单周 -28%＋周量翻倍＋八币同刻见底＋费率全面归零／转负＋弱手多头全清＋凌晨薄流动性时段最后宣泄——<b>教科书级的恐慌极值组合，但极值只保证反弹会出现，不保证反转成立</b>。</div>
+</div>
+</div></details>
+
+<div class="pcard"><h3>📐 今日区间套 · 五级递归联立（周线 → 日线 → 4h → 30m → 5m · 含教练动能与阶段）</h3>
+<div style="font-size:13px;line-height:1.95;color:#c9d4e0">
+<b class="b">① 周K：无分型，周线巨阴 -28.0% 恐慌主跌（未收官·还剩约 36 小时）</b>——周线这一笔 87,385→41,689 内部对应日线级别多段加速下跌。本周周 K O 59,984 H 61,479 L 41,689 C 43,204，周成交量 <b>287 万枚（上周 147 万的 1.95 倍）=2025 年 11 月崩盘周以来最大</b>；连续第七周收阴（CF Benchmarks 口径全市场第七周连跌）。MACD：DIF -3,907、hist -3,209（较上周 -1,871 剧烈放大）。教练评估：空头动能 <b>10/10（极端）</b>，阶段：恐慌宣泄段。<br>
+<b class="b">② 日K：无分型，日线三连阴加速（-10.3%→-14.0%→-4.9%）</b>——日线下跌笔 62,207→41,689 单边延伸（-33%），中间无一次日线级反弹。K 线证据：12/04 O 52,825 L 41,689 C 45,474（-14.0%，84.3 万枚天量长下影）；12/05 O 45,475 L 41,714 现 43,200。MACD：DIF -5,639 深度零下、hist -1,108 持续放大；现价位于 20 日均线 58,633 下方 <b>26.3%</b>——极端乖离。教练评估：空头动能 <b>10/10</b>，阶段：主跌段末期特征（乖离极端+天量宣泄），但<b>无背驰不抄底</b>。<br>
+<b class="b">③ 4h：底分型 41,689 已成（12/05 04:00），反弹笔 41,689→45,904 后二次回落测试</b>——4h 这一笔对应 30m 级别多段（V 型反弹+递降+二测）。力度对比：本下跌笔 60,733→41,689 绿柱面积 <b>8,401.4（DIF -2,983）vs 前段 189.0 = 4,445%</b>——不是背驰，是<b>恐慌级动能释放</b>（与 11/21 崩盘同性质）；反弹笔面积 3,942.8 亦为天量（多空双向巨量换手）。MACD：hist -1,001 连续三根走平（-1,037→-998→-1,001）=下跌动能停止放大。教练评估：空头动能 8/10（宣泄后略降），阶段：暴跌后低位宽幅；防守位 <b>41,689</b>，反压位 <b>45,904 / 48,200</b>。<br>
+<b class="b">④ 30m：双底候选 41,689 / 41,714（二探高出 25 点+巨量）+ 反抽递降（45,904→45,400）</b>——30m 这一笔对应 5m 级别一段。K 线证据：06:30 根 -4.43%（69,676 枚）+07:00 根 -2.55%（92,808 枚）=capitulation 双长阴；07:30 起 V 型反弹四连阳至 45,904；16:30 午后高点 45,400（低于晨高 504 点）；18:30 二次下跌笔 91,089 枚巨量回测 41,714 未破（+25 点）。MACD：深度零下金叉（DIF -820、hist +61，红柱三根 +138→+119→+61 收敛）。15m 中枢 [44,153~45,002]（4 段），现价 43,205 位于其下方。教练评估：短线动能 4/10（反抽衰竭），阶段：双底待确认。<br>
+<b class="b">⑤ 5m：巨中枢 20 段 [43,730~46,102] 下方运行</b>——5m 中枢已满九段升级（20 段=30m 级别），现价 43,205 贴其下沿 43,730 下方，顶分型 44,308 后短线下跌笔进行中（19:30 单根 -1.70%）。<br>
+<b class="y">递归读法</b>：周/日 10/10 极端空头+4h 8/10，<b>大级别无任何背驰结构——当前 30m 双底候选（41,689/41,714）是恐慌天量+极端乖离的"统计性反弹窗口"，不是缠论买点</b>（缺背驰、缺次级别确认）。对照《区间套四式》：一式/二式/三式全部不成立。裁判链：①短线=45,904 颈线（过=双底确认看 47,457/48,200；不过=递降下跌中继）＋41,689（破=打开 40,000）；②大级别=下周四 03:00 FOMC+12/10 CPI。<b>周末原则：流动性极薄+无数据=只观察不动手</b>。</div>
+</div>
+
+<details style="margin:8px 0"><summary style="cursor:pointer;padding:8px 14px;background:rgba(232,179,57,.08);border:1px solid rgba(232,179,57,.3);border-radius:8px;font-size:14.5px;font-weight:600;color:#e8b339">🏛 九段升级检查 —— BTC 5m 20段巨中枢已升级 · TAO 4h 10段插针未破 · 全币低位中枢重建中（点击展开）</summary><div style="padding-top:6px">
+<div class="pcard"><h3>🏛 九段升级检查（中枢延伸满 9 段 → 升级大一级别 · 12/05 19:52）</h3>
+<div class="jrow"><span><b class="r">BTC · 5m 已升级（20 段）</b></span><span class="v">5m 中枢 <b>[43,730~46,102] 20 段（≥9 已升级 → 30m 级别）</b>——覆盖 12/05 全天暴跌后换手；现价 43,205 运行于其下沿 43,730 下方；升级后离开裁判=该区间边沿（破 41,689 才是真正的向下离开）</span></div>
+<div class="jrow"><span>BTC · 旧中枢全部作废</span><span class="v">30m 旧中枢 [51,134~55,029]（6 段）与 4h 旧中枢 [58,900~60,733] 均已被放量向下离开——当前有效参照系=41,689 低点与 5m 升级中枢</span></div>
+<div class="jrow"><span><b class="y">TAO · 4h 10 段日线级中枢</b></span><span class="v">[168.78~193.65] 10 段——本轮最低 130.73 已深度跌穿 168.8 下沿（-38.3/千分位），<b>日线级中枢正式向下离开</b>，量度按日线级计（已超额），旧参照系全面重置</span></div>
+<div class="jrow"><span>其余币种</span><span class="v">ETH 15m [43,730 下方同构]；SOL 30m [55.19~58.11] 3 段；BNB 30m 旧 5 段已破（398.55 新低后重建中）；ZEC 30m [776~859] 3 段；NEAR 30m [3.215~3.374] 旧 4 段已破——<b>全币处于"旧中枢作废+新低位中枢重建"的同一阶段</b></span></div>
+<div class="jrow"><span>全币资金费率（老唐拥挤度检视）</span><span class="v">BTC +0.0059% / ETH +0.0038% / SOL +0.0097% / BNB 0.0000% / ZEC +0.0074% / <b>TAO -0.0093% / NEAR -0.0045%</b> / XAU 0.0000% —— 多头彻底出清，部分品种转负=空头开始堆积（反抽的潜在动力），无 |0.05%| 极值</span></div>
+<div class="tips">📋 纪律提醒：全币旧参照系作废后的"新中枢重建期"（各币仅 3~4 段）是最容易扫损的阶段——上下边沿都会被反复测试，等段数长起来或边沿确认后再谈参与。</div>
+</div></div></details>
+
+<div class="sec">🗺 趋势全景地图（12/05 19:52 @43,205 · 五周期联立 + 八币种速览 + 八币同步表）</div>
+
+<div class="pcard"><h3>BTC 全景表（12/05 19:52 @43,205 · 周末·双底候选·FOMC 前夜）</h3>
+<table style="border-collapse:collapse;width:100%;font-size:11.8px">
+<tr style="color:#8ea0bd;font-size:11px"><td style="padding:5px">周期</td><td>方向·阶段</td><td>当前在走</td><td>防守位</td><td>目标(剩余)</td><td>预计持仓·类型</td><td>我的选择</td></tr>
+<tr><td style="padding:5px"><b class="b">1d</b></td><td class="r">空头·主跌末期特征</td><td>62,207→41,689（-33%）·三连阴天量</td><td>45,904（空头防守）</td><td>破 41,689 → 40,000（-7.5%）</td><td>1~2 周·趋势</td><td>不参与（无背驰·乖离极端也不抄底）</td></tr>
+<tr><td style="padding:5px"><b class="b">4h</b></td><td class="r">空头·宣泄后宽幅</td><td>反弹笔 45,904→二测 41,714 待确认</td><td>41,689</td><td>45,904（+6.3%）/ 48,200（+11.6%）</td><td>1~3 天·波段</td><td>不参与（周末+方向未明）</td></tr>
+<tr><td style="padding:5px"><b class="b">1h</b></td><td class="y">双底候选·反抽递降</td><td>41,689→45,904→45,400→41,714</td><td>41,714</td><td>45,400（+5.0%）</td><td>数小时·短线</td><td>不参与（颈线下方）</td></tr>
+<tr><td style="padding:5px"><b class="b">30m</b></td><td class="y">双底待确认</td><td>二探 41,714 后反弹 43,205</td><td>41,714</td><td>45,904 颈线（+6.3%）</td><td>数小时·短线</td><td>挂 41,689/45,904 预警·不做</td></tr>
+<tr><td style="padding:5px"><b class="b">15m</b></td><td class="r">中枢下方运行</td><td>[44,153~45,002] 下方·顶分型 44,308</td><td>43,730</td><td>44,153（+2.2%）</td><td>日内·超短</td><td>放弃（剩余 &lt;3%+周末）</td></tr>
+</table>
+<div class="tips">读法：<b>五个周期继续零"可参与"</b>——大级别 10/10 空头无背驰；30m 双底若确认（过 45,904 回抽不破）也只是超跌修复（距 48,200 也仅 +11.6%），且周末流动性极薄+FOMC 前风险事件密布。<b>零动作+双向预警仍是唯一正确执行</b>。</div>
+</div>
+
+<div class="pcard"><h3>八币种全景速览（12/05 19:52 · 单源关键位 · 30m/15m 主行）</h3>
+<table style="border-collapse:collapse;width:100%;font-size:12px">
+<tr style="color:#8ea0bd;font-size:11px"><td style="padding:5px">币种</td><td>现价</td><td>24h</td><td>费率</td><td>结构状态</td><td>关键位一句话</td></tr>
+<tr><td style="padding:5px"><b class="r">BTC</b></td><td>43,205</td><td class="r"><b>-15.45%</b></td><td>+0.0059%</td><td>双底候选 41,689/41,714·5m 20段中枢下方</td><td>防守 41,689，颈线 45,904，阻力 47,457/48,200</td></tr>
+<tr><td style="padding:5px"><b class="r">ETH</b></td><td>1,372.9</td><td class="r">-12.37%</td><td>+0.0038%</td><td>1,322 双底候选（07:00 与 BTC 同刻）·反抽 1,424</td><td>防守 1,322，颈线 1,424，上方 1,500 整数</td></tr>
+<tr><td style="padding:5px"><b class="r">SOL</b></td><td>56.25</td><td class="r">-15.55%</td><td>+0.0097%</td><td>51.74 双底候选·30m 中枢 [55.19~58.11] 回归</td><td>防守 51.74，上沿 58.11，旧位 62.3/65.8</td></tr>
+<tr><td style="padding:5px"><b class="r">BNB</b></td><td>430.5</td><td class="r">-13.96%</td><td>0.0000%</td><td>398.55 低点·反抽 447.77·旧 5 段中枢已破重建中</td><td>防守 398.55，阻力 447.77/474</td></tr>
+<tr><td style="padding:5px"><b class="r">ZEC</b></td><td>794.2</td><td class="r">-13.19%</td><td>+0.0074%</td><td><b>985→773 全回吐</b>（+22.5% 暴涨两天内清零）·30m 中枢 [776~859]</td><td>防守 773，上沿 859，前高 985=天花板参照</td></tr>
+<tr><td style="padding:5px"><b class="r">TAO</b></td><td>143.0</td><td class="r">-14.67%</td><td><b>-0.0093%</b></td><td>130.73 低点（4h 10段中枢 168.8 正式向下离开）·费率转负</td><td>防守 130.73，阻力 148.54，旧下沿 168.8</td></tr>
+<tr><td style="padding:5px"><b class="g">XAU</b></td><td>3,791</td><td class="g"><b>+3.49%</b></td><td>0.0000%</td><td><b>3,814.83 新高</b>·避险独强·30m 高位中枢 [3,786~3,801]</td><td>防守 3,733，前高 3,815，整数 3,800 拉锯</td></tr>
+<tr><td style="padding:5px"><b class="r">NEAR</b></td><td>2.683</td><td class="r"><b>-17.40%</b></td><td>-0.0045%</td><td>2.654 低点（八币最深跌）·10:30 二次见底·旧中枢全破</td><td>防守 2.654，阻力 2.903，3.0 整数</td></tr>
+</table>
+</div>
+
+<div class="pcard"><h3>🔗 八币同步表（12/05 07:00 全员 capitulation → 分化仅剩避险）</h3>
+<table style="border-collapse:collapse;width:100%;font-size:12px">
+<tr style="color:#8ea0bd;font-size:11px"><td style="padding:4px">币种</td><td>capitulation 低点 + 时间（北京）</td><td>自低点反弹 &amp; 24h</td><td>判定</td></tr>
+<tr><td style="padding:4px"><b>BTC</b></td><td>41,689.5（12/05 07:00）</td><td>+3.6% ｜ -15.45%</td><td class="r">07:00 同刻见底</td></tr>
+<tr><td style="padding:4px"><b>ETH</b></td><td>1,322.17（12/05 07:00）</td><td>+3.8% ｜ -12.37%</td><td class="r">07:00 同刻见底</td></tr>
+<tr><td style="padding:4px"><b>SOL</b></td><td>51.74（12/05 07:00）</td><td>+8.7% ｜ -15.55%</td><td class="r">07:00 同刻见底</td></tr>
+<tr><td style="padding:4px"><b>BNB</b></td><td>398.55（12/05 07:00）</td><td>+8.0% ｜ -13.96%</td><td class="r">07:00 同刻见底</td></tr>
+<tr><td style="padding:4px"><b>TAO</b></td><td>130.73（12/05 07:00）</td><td>+9.3% ｜ -14.67%</td><td class="r">07:00 同刻见底</td></tr>
+<tr><td style="padding:4px"><b>ZEC</b></td><td>773.38（12/05 10:30 二次）</td><td>+2.7% ｜ -13.19%</td><td class="r">07:00 首次+10:30 二次</td></tr>
+<tr><td style="padding:4px"><b>NEAR</b></td><td>2.654（12/05 10:30 二次）</td><td>+1.1% ｜ -17.40%</td><td class="r">07:00 首次+10:30 二次</td></tr>
+<tr><td style="padding:4px"><b class="g">XAU</b></td><td>3,637.28（12/04 17:30）</td><td>升至 3,815 新高 ｜ +3.49%</td><td class="g">避险独立新低不沾</td></tr>
+</table>
+<div class="tips">关键读法：与 12/03"BTC 独跌、山寨分化"不同，<b>12/05 07:00（美东周五 18:00 收盘后）是七个加密币同一根 K 线的全面 capitulation</b>——这是系统性去杠杆完成的标志（费率全面归零/转负佐证），但"同步见底"只说明抛压衰竭，反弹的持续性仍需 45,904 颈线与 FOMC 给出答案。</div>
+</div>
+
+<div class="sub"><b>ETH 4h 推演</b>：1,322 双底候选与 BTC 同刻，反抽 1,424 后回落，颈线 1,424 未过前定性下跌中继。</div>
+<div class="chart-card" id="chartETH"></div>
+<div class="sub"><b>SOL 4h 推演</b>：51.74 见底后反弹最强之一（+8.7%），30m 已回归 [55.19~58.11] 中枢内部，弹性领先。</div>
+<div class="chart-card" id="chartSOL"></div>
+<div class="sub"><b>BNB 4h 推演</b>：398.55 低点后反抽 447.77，旧中枢已破重建，零费率=多空平衡点。</div>
+<div class="chart-card" id="chartBNB"></div>
+<div class="sub"><b>ZEC 4h 推演</b>：985→773 两天全回吐=高波动品种的双刃剑实证，30m 中枢 [776~859] 内观望。</div>
+<div class="chart-card" id="chartZEC"></div>
+<div class="sub"><b>TAO 4h 推演</b>：4h 10 段日线级中枢正式向下离开（130.73），费率转负=空头堆积，反弹弹性大但无结构。</div>
+<div class="chart-card" id="chartTAO"></div>
+<div class="sub"><b>XAU 4h 推演</b>：3,815 历史新高，避险闭环（股债币三杀中唯一赢家），回踩 3,733 不破延续。</div>
+<div class="chart-card" id="chartXAU"></div>
+<div class="sub"><b>NEAR 4h 推演</b>：2.654 八币最深（-17.4%），高 beta 双刃剑的下跌版，反弹看 2.903。</div>
+<div class="chart-card" id="chartNEAR"></div>
+
+<div class="sec">🎯 今日三演化（周末无数据 · 按互斥结果三分 · 主观概率）</div>
+
+<div class="sec" style="color:#f0b90b;border-color:#f0b90b;font-size:14px">图B · 演化B：41,689~45,904 低位宽幅换手等 FOMC（40% 主演化 · 主观）</div>
+<div class="sub">① 周末流动性极薄，双底候选 41,689/41,714 与颈线 45,904 之间反复测试 → ② 5m 升级中枢 [43,730~46,102] 继续生长（段数增加）→ ③ 真正方向留给下周四 03:00（北京）FOMC 议息与 12/10 CPI。</div>
+<div class="chart-card" id="chartEvoB"></div>
+
+<div class="sec" style="color:#f6465d;border-color:#f6465d;font-size:14px">图C · 演化C：41,689 跌破·打开 40,000（35% · 主观）</div>
+<div class="sub">① 周末薄流动性下二探变三探并实体跌破 <b>41,689</b>（向下变盘无需量能）→ ② T1 整数关 <b>40,000</b>（-7.5%）→ ③ 跌破后进入 2024 年成交密集区上沿，<b>38,000 区</b>（-12%）为下一量度。</div>
+<div class="chart-card" id="chartEvoC"></div>
+
+<div class="sec" style="color:#2ebd85;border-color:#2ebd85;font-size:14px">图A · 演化A：双底确认·超跌修复（25% · 主观）</div>
+<div class="sub">① 周末守住 41,714 且 30m 底分型确认——<b>放量过 45,904 颈线+回抽不跌回</b> → ② T1 <b>47,457</b>（+9.8%，凌晨跳水低）→ T2 <b>48,200</b>（+11.6%，前 T2=现阻力）——<b>定性：恐慌后超跌修复，绝非趋势反转</b>（反转需周线级底分型，远未到）。</div>
+<div class="chart-card" id="chartEvoA"></div>
+
+<div class="pcard"><h3>📋 操作预案表（12/05 周末版 · 含教练 271 入场方式与 T1/T2 跟踪止盈 · 纪律恢复期：不构成执行指令）</h3>
+<table style="border-collapse:collapse;width:100%;font-size:12px">
+<tr style="color:#8ea0bd;font-size:11px"><td style="padding:5px">演化</td><td>概率(主观)</td><td>触发条件</td><td>进场 / 271 方式</td><td>止损</td><td>目标 (T1/T2) &amp; 盈亏比</td></tr>
+<tr><td style="padding:5px"><b class="y">B · 宽幅换手</b></td><td>40%</td><td>维持 41,689~45,904</td><td><b>零动作</b>（周末+重建期只观察，挂 41,689 / 45,904 预警，等 FOMC）</td><td>—</td><td>等 12/10 03:00 FOMC</td></tr>
+<tr><td style="padding:5px"><b class="r">C · 破位新低</b></td><td>35%</td><td>4h 实体收破 41,689</td><td>纪律恢复期只做多单 → <b>零动作 + 严禁在 40,000 整数关左侧接刀</b>（若允许做空：极端乖离下只做反弹后空，不允许复仇）</td><td>44,308</td><td>T1 40,000（不做管理）<br>T2 38,000 区（孤立低点跟踪）· RR ~2.6</td></tr>
+<tr><td style="padding:5px"><b class="g">A · 双底修复</b></td><td>25%</td><td>放量过 45,904 + 30m 回抽底分型 &gt;45,904</td><td><b>仅在回抽确认后右侧小仓参与</b>（271：逆 10/10 极端空头，只做 3 类买点，不允许复仇；周末轻仓或放弃）</td><td>43,205（或回抽底分型低）</td><td>T1 47,457（不做管理）<br>T2 48,200（孤立高点两次不过跟踪）· RR ~2.0</td></tr>
+</table>
+<div class="tips">💡 首要观察位：<b>41,689（capitulation 低）</b> 与 <b>45,904（双底颈线）</b>；次级观察位：41,714（二探低）、44,153~45,002（15m 中枢）、47,457/48,200（上方阻力）、40,000（整数关）。时段提醒（老唐宝典）：周末全天=亚盘性质薄流动性，插针概率高；下周风险序列=12/10(四) 03:00 FOMC → 12/10 CPI（待确认时点）。</div>
+</div>
+
+<div class="sec" style="color:#58a6ff;border-color:#58a6ff;font-size:17px;margin:18px 0 10px">📰 第二大块 · 消息面与时政（衰退叙事 / 巨鲸清算 / 下周 FOMC）</div>
+
+<details style="margin:8px 0" open><summary style="cursor:pointer;padding:8px 14px;background:rgba(246,70,93,.12);border:1px solid rgba(246,70,93,.45);border-radius:8px;font-size:14.5px;font-weight:600;color:#f6465d">🚨 币圈大事件 · 非农意外转负引爆衰退叙事 · BTC 周内第二波崩盘至 41,689（点击折叠）</summary><div style="padding-top:6px">
+<div class="pcard" style="border-left:3px solid #f6465d"><h3>① 事件时间线与证据</h3>
+<table style="border-collapse:collapse;width:100%;font-size:12px">
+<tr style="color:#8ea0bd;font-size:11px"><td style="padding:4px;width:18%">时点</td><td style="width:58%">事件与来源</td><td>状态</td></tr>
+<tr><td style="padding:5px">12/04 21:30 北京</td><td><b>美国 11 月非农意外转负：-6,000（预期 +86,000）</b>，失业率降至 4.0%，时薪同比跌破 3%（<a href="https://www.reuters.com/world/us/us-economy-unexpectedly-shed-jobs-november-unemployment-rate-falls-40-2026-12-04" style="color:#58a6ff">Reuters</a> / <a href="https://www.bls.gov/news.release/empsit.nr0.htm" style="color:#58a6ff">BLS</a> / <a href="https://kpmg.com/us/en/articles/2026/november-2026-jobs-report.html" style="color:#58a6ff">KPMG："running out of steam"</a>）——<b>加息周期晚期的弱就业=衰退叙事，风险资产不涨反崩</b></td><td class="g">已证实·主导催化</td></tr>
+<tr><td style="padding:5px">12/05 02:00~07:00 北京</td><td><b>第二波崩盘</b>：连破 50,000→48,200→41,689（累计较 12/04 冻结 -21.9%）；06:30~07:00（美东周五收盘后薄流动性）两根 30m 天量宣泄；<b>七个加密币同一时刻见底</b>，唯 XAU 升至 3,815 历史新高（<a href="https://finance.yahoo.com/markets/crypto/articles/gold-silver-rally-bitcoin-crash-174458221.html" style="color:#58a6ff">Yahoo Finance</a> 避险逻辑延续）</td><td class="g">数据确认</td></tr>
+<tr><td style="padding:5px">12/04 美东</td><td>监管侧两则被恐慌淹没的<b>建设性</b>消息：SEC 与 CFTC 发布加密资产分类<b>联合解释</b>（明确证券/商品管辖边界）；SEC 撤回 Reg Crypto Assets 提案（<a href="https://www.jenner.com/en/news-insights/client-alerts/sec-and-cftc-issue-landmark-joint-interpretation-on-crypto-asset-classification" style="color:#58a6ff">Jenner &amp; Block</a> / <a href="https://thehill.com/policy/technology/5794015/sec-cftc-crypto-guidance" style="color:#58a6ff">The Hill</a>）</td><td class="g">已证实·长期利好</td></tr>
+<tr><td style="padding:5px">背景持续</td><td>12/03 量子/AI 加密安全恐慌余波+巨鲸抛售（周内累计约 4 万枚 BTC）+连续两日 $25 亿级清算——三重压力在非农后汇成衰退叙事洪流</td><td class="y">背景层</td></tr>
+</table>
+</div>
+<div class="pcard"><h3>② 行情影响映射（北京时间 / 美东时间双写）</h3>
+<div style="font-size:12.5px;line-height:1.85;color:#c9d4e0">
+· <b>12/04 21:30 北京（08:30 ET）</b>：非农 -0.6 万公布——数据本身利多（弱就业=不加息），但定价瞬间切换为衰退恐慌；<br>
+· <b>12/04 22:00~23:30 北京（09:00~10:30 ET）</b>：美股时段第一波跌至 50,714（-4.4%）；<br>
+· <b>12/05 02:00~04:30 北京（13:00~15:30 ET 周五）</b>：美股午后加速——破 50,000 与 48,200；<br>
+· <b>12/05 06:30~07:00 北京（17:30~18:00 ET=周五收盘后）</b>：仅期货在场的时间窗打出 41,689 capitulation——与 12/03 暴跌同款"美股收盘后薄流动性宣泄"模式（本周两次）。</div>
+</div>
+<div class="pcard"><h3>③ 缠论视角点评与风险提示</h3>
+<div style="font-size:12.5px;line-height:1.85;color:#c9d4e0"><b>缠论点评</b>：本周教科书级展示了"消息给时点、结构给空间"——12/03 安全恐慌、12/05 衰退叙事分别是两波下跌的触发条件，但两波的目标位（50,819 破位后的 48,200、然后 41,689）全部由结构量度提前给出。<b>反过来说：消息无法被预测，但破位后的空间可以被计算</b>——这就是本周连躲三根大阴线的方法论本质。41,689 是否为最终低点不由"跌了 28% 该够了"决定，而由<b>30m 级别背驰+双底确认+周线底分型</b>三件套决定，目前一件都未成立。<br>
+<b>风险提示</b>：① 周末插针高发（流动性薄+费率转负=双向波动能量都大）；② 暴跌后 72 小时仍是"抗量子钱包迁移"等钓鱼诈骗高发期；③ 下周四凌晨 FOMC 若加息 50bp 或点阵图鹰派，40,000 整数关将直接受试。</div>
+</div>
+</div></details>
+
+<details style="margin:8px 0"><summary style="cursor:pointer;padding:8px 14px;background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.3);border-radius:8px;font-size:14.5px;font-weight:600;color:#58a6ff">📰 消息面 · 衰退叙事 vs 监管暖风的错位（点击展开）</summary><div style="padding-top:6px">
+<div class="pcard"><h3>⏱ 启动时间线 vs 新闻时点</h3>
+<div style="font-size:12.5px;line-height:1.9;color:#c9d4e0">
+· <b>催化对照（时点吻合）</b>：12/04 21:30 非农 -0.6 万 → 22:00 起连续下跌——数据时点与行情启动精确吻合；<br>
+· <b>背景驱动（非单点）</b>：① 12/03 量子/AI 加密安全恐慌的持续发酵（Google Quantum AI 三月报告被重新翻出：约 690 万枚老地址 BTC 潜在风险）；② 巨鲸周内抛售约 4 万枚 BTC；③ 连续两日 $25 亿级清算后的信任损伤；<br>
+· <b>被淹没的暖风（矛盾点·保持清醒）</b>：① <b>12/02 ETF 已转净流入 +$1.9 亿</b>（IBIT +$2.2 亿）；② 12/04 SEC/CFTC 联合解释=行业多年来最清晰的管辖框架；③ 非农弱=12 月加息概率理应下降（弱经济约束联储手脚）——<b>三重利多被衰退恐慌完全无视，是恐慌末期的典型特征</b>；<br>
+· <b>时段验证（老唐规则）</b>：两波主跌均发生在美盘后段/收盘后（12/03 17:30 欧盘+12/05 06:30 美盘后），亚盘仅跟随——<b>抛压源头在美元资产侧，加密是溢出容器</b>；<br>
+<b>缠论点评</b>：量能是消息的体，结构是行情的骨。本周 -28% 的骨架=周线下跌笔 87,385→41,689 的单边延伸；消息面三重暖风被无视恰说明<b>下跌已由结构惯性主导而非信息定价</b>——这种阶段的止跌信号只看量能衰竭与分型，不看新闻。</div>
+</div>
+</div></details>
+
+<details style="margin:8px 0"><summary style="cursor:pointer;padding:8px 14px;background:rgba(46,189,133,.08);border:1px solid rgba(46,189,133,.35);border-radius:8px;font-size:14.5px;font-weight:600;color:#2ebd85">📅 本周金融日历（11/30~12/06 · 就业周收官 · 下周 FOMC/CPI 双钟）（点击展开）</summary><div style="padding-top:6px">
+<div class="pcard"><h3>✅ 已发生（周一 11/30 → 冻结时刻 12/05 19:52）</h3>
+<table style="border-collapse:collapse;width:100%;font-size:12px">
+<tr style="color:#8ea0bd;font-size:11px"><td style="padding:4px;width:17%">时点（北京）</td><td style="width:30%">事件</td><td>结果与对行情含义</td></tr>
+<tr><td style="padding:5px">12/03(四) 21:30 / 23:00</td><td>初请失业金 / ISM 服务业 PMI</td><td>18.1 万（57 年半新低）/ 55.8——双强数据奠定紧缩底色，当日加密安全恐慌暴跌 -10.6%</td></tr>
+<tr><td style="padding:5px"><b class="r">12/04(五) 21:30</b></td><td><b>美国 11 月非农就业报告</b>（<a href="https://www.bls.gov/news.release/pdf/empsit.pdf" style="color:#58a6ff">BLS</a>）</td><td><b>-6,000（预期 +86,000·意外转负）</b>、失业率 4.0%、时薪 &lt;3%——加息叙事切换为衰退叙事，引爆第二波崩盘至 41,689</td></tr>
+<tr><td style="padding:5px">12/04(五) 美东</td><td>SEC+CFTC 加密分类联合解释 / 撤回 Reg CA 提案</td><td>管辖边界历史性厘清（长期利好）——被恐慌完全淹没，恐慌末期特征</td></tr>
+<tr><td style="padding:5px">12/05(六) 全天</td><td>周末无数据·薄流动性</td><td>07:00 七币同刻 capitulation 后低位宽幅换手；XAU 3,815 历史新高</td></tr>
+</table>
+</div>
+<div class="pcard"><h3>⏳ 待发生（冻结时刻 → 下周）</h3>
+<table style="border-collapse:collapse;width:100%;font-size:12px">
+<tr style="color:#8ea0bd;font-size:11px"><td style="padding:4px;width:17%">时点（北京）</td><td style="width:30%">事件</td><td>关注点与预案</td></tr>
+<tr><td style="padding:5px">12/07(一) 08:00</td><td>本周周线正式收官（周日 UTC 收盘·<b>勘误：12/04 页误写为 12/05 08:00</b>）</td><td>现 -28.0%：收盘位置决定下周开盘基数；周成交量 287 万枚已锁定历史级</td></tr>
+<tr><td style="padding:5px">12/07(一)</td><td>新周开盘·ETF 恢复交易</td><td>本周 ETF 流向（连续性观察：12/02 曾 +$1.9 亿）=资金面第一个探针</td></tr>
+<tr><td style="padding:5px"><b class="r">12/10(四) 03:00</b></td><td><b>FOMC 议息决议</b>（12/09 14:00 ET · <a href="https://fedratecalc.com/fomc-meeting-schedule" style="color:#58a6ff">FedRateCalc</a>）</td><td>市场定价 ~94% 加息至 4.00%~4.25%（25bp vs 50bp 博弈）+ 2027 点阵图——<b>衰退数据下的鹰派联储=最坏组合</b>；决议前后零参与</td></tr>
+<tr><td style="padding:5px">12/10(四) 白天（待确认）</td><td>美国 11 月 CPI（约 12/10 · <a href="https://www.bls.gov/schedule/news_release/cpi.htm" style="color:#58a6ff">BLS</a>）</td><td>与 FOMC 同周双钟；时薪已 &lt;3%，若 CPI 同步降温=衰退确认加深</td></tr>
+</table>
+<div class="tips">📊 结论汇总：就业周以"最强初请+最弱非农"的矛盾组合收官，市场选择定价衰退而非宽松。下周 FOMC+CPI 双钟落地前，一切反弹按下跌中继对待；41,689 与 45,904 是仅有的两个客观裁判位。</div>
+</div>
+</div></details>
+
+<div class="pcard"><h3>📖 理论（《二买点交易计划》第二课：先选级别，再做二买计划）</h3>
+<div class="jrow"><span>核心思想</span><span class="v">先拍全景地图选定周期（方向、阶段、防守位、目标、剩余利润 × 预计持仓），只在"✓ 可参与"周期等二买/类二买；恐慌极值≠买点，背驰+确认才是</span></div>
+<div class="jrow"><span>参与裁定纪律</span><span class="v">剩余利润 ≥3% 且阶段为生长/简单回调 →"✓ 可参与"；大级别 10/10 空头无背驰 → 严禁逆势；周末薄流动性 → 不参与</span></div>
+<div class="tips">本期应用：连跌三日后"跌了 33% 该反弹了"的直觉最强，但全景表五个周期无一行达标——30m 双底候选未确认（颈线 45,904 未过）、4h/日线反弹笔连分型都没有。<b>恐慌极值给的是"反弹概率"，缠论买点要的是"结构确认"——本周连续三日零动作躲过 -33% 的原因，就是始终让结构表而不是情绪表做决定</b>。</div>
+</div>
+
+<div class="note">⚠️ 概率同源检查 ✓：B(40%) 反映"capitulation 天量+八币同刻见底+费率出清+周末无数据的换手常态"；C(35%) 反映"周/日 10/10 无背驰+反抽递降+FOMC 鹰派风险"；A(25%) 给"极端乖离+ETF 转正+监管暖风被无视的恐慌末期特征"。用户处于交易纪律恢复期，本页仅为分析快照（数据源 Binance fapi，OKX 备援），不构成执行指令。🔒 本页为 12/05 19:52 快照：数据窗口全部锚定到该时刻。</div>
+</div>
+
+<script>
+"use strict";
+const API="https://fapi.binance.com/fapi/v1";
+const F=(v,d=0)=>(+v).toFixed(d);
+const fmtT=(t,wd)=>{const d=new Date(t+8*3600*1000),p=n=>String(n).padStart(2,"0");return (wd?(d.getUTCMonth()+1)+"/"+p(d.getUTCDate())+" ":"")+p(d.getUTCHours())+":"+p(d.getUTCMinutes())};
+let fapiDownUntil=0;
+const OKX_SYM={BTCUSDT:"BTC-USDT-SWAP",ETHUSDT:"ETH-USDT-SWAP",SOLUSDT:"SOL-USDT-SWAP",BNBUSDT:"BNB-USDT-SWAP",ZECUSDT:"ZEC-USDT-SWAP",TAOUSDT:"TAO-USDT-SWAP",XAUUSDT:"PAXG-USDT",NEARUSDT:"NEAR-USDT-SWAP"};
+const OKX_IV={"1w":"1W","1d":"1D","4h":"4H","1h":"1H","30m":"30m","15m":"15m","5m":"5m"};
+async function okxK(sym,iv,s,e,limit){
+  const inst=OKX_SYM[sym]||sym,bar=OKX_IV[iv]||iv;
+  let all=[],after=e?""+e:"";
+  while(all.length<limit){
+    let u=`https://www.okx.com/api/v5/market/candles?instId=${inst}&bar=${bar}&limit=100`+(after?`&after=${after}`:"");
+    const j=await fetch(u).then(r=>r.json());
+    if(j.code&&j.code!=="0")throw new Error("okx "+(j.msg||j.code));
+    const rows=(j.data||[]).reverse().map(r=>({t:+r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4]}));
+    if(!rows.length)break;
+    all=rows.concat(all);
+    after=""+rows[0].t;
+    if(rows.length<100)break;
+    if(s&&all[0].t<=s)break;
+  }
+  return all.filter(k=>(!s||k.t>=s)&&(!e||k.t<=e));
+}
+async function fetchK2(sym,iv,s,e,lim=300){
+  if(Date.now()>=fapiDownUntil){
+    try{let u=`${API}/klines?symbol=${sym}&interval=${iv}&limit=${lim}`;if(s)u+=`&startTime=${s}`;if(e)u+=`&endTime=${e}`;const d=await fetch(u).then(r=>r.json());if(Array.isArray(d)&&d.length)return d.map(k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4]}))}catch(e2){}
+    fapiDownUntil=Date.now()+60000;
+  }
+  return okxK(sym,iv,s,e,lim).catch(()=>[]);
+}
+function mEma(a,n){const k=2/(n+1);let e=a[0];return a.map(v=>e=v*k+e*(1-k))}
+function calcMACD(arr){const c=arr.map(k=>k[4]);const e12=mEma(c,12),e26=mEma(c,26);const dif=e12.map((v,i)=>v-e26[i]);const dea=mEma(dif,9);return{dif,dea,hist:dif.map((v,i)=>v-dea[i])}}
+function mergeK(kls){const out=[];
+  for(let i=0;i<kls.length;i++){const h=kls[i][2],l=kls[i][3];const m=out[out.length-1];
+    if(m&&((m.h>=h&&m.l<=l)||(h>=m.h&&l<=m.l))){const prev=out[out.length-2];const dir=prev?(m.h>prev.h?1:-1):(h>=m.h?1:-1);
+      const nh=dir>0?Math.max(m.h,h):Math.min(m.h,h);const nl=dir>0?Math.max(m.l,l):Math.min(m.l,l);
+      const oh=m.h,ol=m.l;m.h=nh;m.l=nl;m.i1=i;m.hi=(dir>0?h>oh:h<oh)?i:m.hi;m.lo=(dir>0?l>ol:l<ol)?i:m.lo;
+    }else out.push({h,l,t:kls[i][0],i0:i,i1:i,hi:i,lo:i});}
+  return out;}
+function buildBiM(kls){const mg=mergeK(kls);const fr=[];
+  for(let j=1;j<mg.length-1;j++){
+    if(mg[j].h>mg[j-1].h&&mg[j].h>mg[j+1].h)fr.push({i:mg[j].hi,type:"顶",price:mg[j].h,t:mg[j].t});
+    else if(mg[j].l<mg[j-1].l&&mg[j].l<mg[j+1].l)fr.push({i:mg[j].lo,type:"底",price:mg[j].l,t:mg[j].t});}
+  const bi=[];for(const f of fr){const last=bi[bi.length-1];
+    if(!last){bi.push(f);continue}
+    if(last.type===f.type){if(last.type==="顶"?f.price>=last.price:f.price<=last.price)bi[bi.length-1]=f}
+    else if(f.i-last.i>=4)bi.push(f);}
+  return bi;}
+function buildZS(pts){if(pts.length<5)return[];
+  const st=[];for(let k=0;k<pts.length-1;k++)st.push({hi:Math.max(pts[k].price,pts[k+1].price),lo:Math.min(pts[k].price,pts[k+1].price),i0:pts[k].i,i1:pts[k+1].i,ep:pts[k+1].price});
+  const out=[];let k=1;
+  while(k+2<st.length){
+    const ZG=Math.min(st[k].hi,st[k+1].hi,st[k+2].hi),ZD=Math.max(st[k].lo,st[k+1].lo,st[k+2].lo);
+    if(ZG>ZD){const inR=v=>v>=ZD&&v<=ZG;
+      const z={ZG,ZD,startI:pts[k].i,endI:pts[k+3].i,segs:3};
+      let j=k+3;
+      while(j<st.length){
+        if(inR(st[j].ep)){z.endI=st[j].i1;z.segs++;j++;continue}
+        if(j+1<st.length&&inR(st[j+1].ep)){z.endI=st[j+1].i1;z.segs+=2;j+=2;continue}
+        break;}
+      out.push(z);k=j+1;
+    }else k++;}
+  return out;}
+function buildSegs(bi){const segs=[];if(bi.length<2)return segs;
+  let dir=bi[1].price>=bi[0].price?1:-1,start=bi[0],ext=bi[1],firstR=null,revCnt=0;
+  for(let i=2;i<bi.length;i++){const p=bi[i];
+    if(dir>0){
+      if(p.type==="顶"){if(p.price>ext.price){ext=p;firstR=null;revCnt=0}}
+      else{
+        if(p.price<start.price){segs.push({dir,from:start,to:ext});start=ext;dir=-1;ext=p;firstR=null;revCnt=0}
+        else{revCnt++;if(revCnt===1)firstR=p;else if(firstR&&p.price<firstR.price){segs.push({dir,from:start,to:ext});start=ext;dir=-1;ext=p;firstR=null;revCnt=0}}
+      }
+    }else{
+      if(p.type==="底"){if(p.price<ext.price){ext=p;firstR=null;revCnt=0}}
+      else{
+        if(p.price>start.price){segs.push({dir,from:start,to:ext});start=ext;dir=1;ext=p;firstR=null;revCnt=0}
+        else{revCnt++;if(revCnt===1)firstR=p;else if(firstR&&p.price>firstR.price){segs.push({dir,from:start,to:ext});start=ext;dir=1;ext=p;firstR=null;revCnt=0}}
+      }
+    }}
+  segs.push({dir,from:start,to:ext,running:true});return segs;}
+function draw(boxId,ks,anns,opts){
+  opts=opts||{};
+  if(!ks||!ks.length){document.getElementById(boxId).innerHTML='<div style="padding:18px;color:#8ea0bd">数据加载为空</div>';return}
+  const dec=opts.dec||0;
+  const n=ks.length,W=1420,H=(opts.H||440)+(opts.macd?118:0),ml=70,mr=110,mt=42,mb=26,pw=W-ml-mr,ph=(opts.H||440)-mt-mb;
+  const lo0=Math.min(...ks.map(k=>k.l)),hi0=Math.max(...ks.map(k=>k.h));
+  let lo=lo0,hi=hi0;
+  (opts.lines||[]).forEach(l=>{lo=Math.min(lo,l.p);hi=Math.max(hi,l.p)});
+  (opts.bands||[]).forEach(b=>{lo=Math.min(lo,b.lo);hi=Math.max(hi,b.hi)});
+  const pad=(hi-lo)*0.05||1;lo-=pad;hi+=pad;
+  const Y=p=>mt+(hi-p)/(hi-lo)*ph;
+  const at=t=>{let i=0,best=1e18;ks.forEach((k,q)=>{const d=Math.abs(k.t-t);if(d<best){best=d;i=q}});return i};
+  const bw=Math.max(2,pw/n*0.6);
+  let s=`<svg viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#0a0f1a" rx="10"/>`;
+  for(let g=0;g<=5;g++){const p=lo+(hi-lo)*g/5,y=Y(p);
+    s+=`<line x1="${ml}" y1="${y.toFixed(1)}" x2="${ml+pw}" y2="${y.toFixed(1)}" stroke="#151d2e"/><text x="${ml-8}" y="${(y+4).toFixed(1)}" fill="#66748f" font-size="10.5" text-anchor="end">${F(p,dec)}</text>`;}
+  const step=Math.max(1,Math.floor(n/9));
+  ks.forEach((k,q)=>{if(q%step===0)s+=`<text x="${(ml+(q+0.5)*pw/n).toFixed(1)}" y="${H-8}" fill="#66748f" font-size="10" text-anchor="middle">${fmtT(k.t,true)}</text>`});
+  (opts.bands||[]).forEach(b=>{const y1=Y(b.hi),y2=Y(b.lo);
+    s+=`<rect x="${ml}" y="${y1.toFixed(1)}" width="${pw}" height="${Math.max(3,y2-y1).toFixed(1)}" fill="${b.col}" opacity="0.16"/>`
+     +`<text x="${ml+6}" y="${(y1-4).toFixed(1)}" fill="${b.col}" font-size="11" font-weight="700">${b.lab}</text>`;});
+  (opts.lines||[]).forEach(l=>{const y=Y(l.p);
+    s+=`<line x1="${ml}" y1="${y.toFixed(1)}" x2="${ml+pw}" y2="${y.toFixed(1)}" stroke="${l.col}" stroke-width="${l.w||1.2}" stroke-dasharray="${l.d||"7,4"}" opacity=".85"/>`
+     +(l.side==="r"
+       ?`<text x="${ml+pw-6}" y="${(y-3).toFixed(1)}" fill="${l.col}" font-size="10.5" font-weight="700" text-anchor="end">${l.lab}</text>`
+       :`<text x="${ml+6}" y="${(y-3).toFixed(1)}" fill="${l.col}" font-size="10.5" font-weight="700">${l.lab}</text>`);});
+  ks.forEach((k,q)=>{const x=ml+(q+0.5)*pw/n,up=k.c>=k.o,col=up?"#2ebd85":"#f6465d";
+    s+=`<line x1="${x.toFixed(1)}" y1="${Y(k.h).toFixed(1)}" x2="${x.toFixed(1)}" y2="${Y(k.l).toFixed(1)}" stroke="${col}" stroke-width="1"/>`;
+    const by=Y(Math.max(k.o,k.c)),bh=Math.max(2,Math.abs(Y(k.c)-Y(k.o)));
+    s+=up?`<rect x="${(x-bw/2).toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="#0a0f1a" stroke="${col}" stroke-width="1"/>`
+         :`<rect x="${(x-bw/2).toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}"/>`;});
+  if(opts.struct){
+    const xi=i=>ml+(i+0.5)*pw/n;
+    opts.struct.segs.forEach(sg=>{s+=`<line x1="${xi(sg.from.i).toFixed(1)}" y1="${Y(sg.from.price).toFixed(1)}" x2="${xi(sg.to.i).toFixed(1)}" y2="${Y(sg.to.price).toFixed(1)}" stroke="#f6465d" stroke-width="2.2" opacity="0.8" stroke-linecap="round"/>`});
+    const rs=opts.struct.segs[opts.struct.segs.length-1];
+    if(rs&&rs.running)s+=`<line x1="${xi(rs.to.i).toFixed(1)}" y1="${Y(rs.to.price).toFixed(1)}" x2="${(ml+pw).toFixed(1)}" y2="${Y(opts.struct.lastPrice).toFixed(1)}" stroke="#f6465d" stroke-width="2.2" stroke-dasharray="6,4" opacity="0.7"/>`;
+    const bi=opts.struct.bi;
+    if(bi.length){s+=`<polyline points="${bi.map(p=>xi(p.i).toFixed(1)+","+Y(p.price).toFixed(1)).join(" ")}" fill="none" stroke="#58a6ff" stroke-width="1.4" opacity="0.85"/>`;
+      bi.forEach(p=>{s+=`<circle cx="${xi(p.i).toFixed(1)}" cy="${Y(p.price).toFixed(1)}" r="1.7" fill="#58a6ff" opacity="0.9"/>`});}
+    opts.struct.zs.forEach(z=>{const x1=xi(z.startI),x2=xi(Math.min(z.endI,n-1));
+      s+=`<rect x="${x1.toFixed(1)}" y="${Y(z.ZG).toFixed(1)}" width="${(x2-x1).toFixed(1)}" height="${Math.max(2,Y(z.ZD)-Y(z.ZG)).toFixed(1)}" fill="#58a6ff" opacity="0.16" stroke="#58a6ff" stroke-width="1.2" stroke-dasharray="4,2" rx="3"/>`;});
+  }
+  (anns||[]).forEach(a=>{const q=at(a.t),x=ml+(q+0.5)*pw/n,y=Y(a.p);
+    s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="none" stroke="${a.col}" stroke-width="2.2"/>`;
+    const ty=a.below?y+22:y-14;
+    (a.txt||"").split("|").forEach((ln,li)=>{s+=`<text x="${x.toFixed(1)}" y="${(ty+li*13).toFixed(1)}" fill="${a.col}" font-size="10.5" font-weight="700" text-anchor="middle" style="paint-order:stroke;stroke:#0a0f1a;stroke-width:3px">${ln}</text>`});});
+  const ny=Y(opts.now);
+  s+=`<line x1="${ml}" y1="${ny.toFixed(1)}" x2="${ml+pw}" y2="${ny.toFixed(1)}" stroke="#e8b339" stroke-width="1.2" stroke-dasharray="4,3"/>`
+   +`<rect x="${ml+pw+2}" y="${(ny-9).toFixed(1)}" width="${mr-6}" height="18" fill="#e8b339" rx="3"/><text x="${ml+pw+6}" y="${(ny+4).toFixed(1)}" fill="#000" font-size="10.5" font-weight="700">${F(opts.now,dec)}</text>`;
+  s+=`<text x="${ml+4}" y="${mt-10}" fill="#e8eefb" font-size="12.5" font-weight="600">${opts.title||""}</text>`;
+  if(opts.macd){
+    const mh=104,mtop=mt+ph+14,m=opts.macd;
+    const mv=Math.max(...m.hist.map(Math.abs),...m.dif.map(Math.abs))*1.15||1;
+    const MY=v=>mtop+mh/2-(v/mv)*(mh/2-4);
+    s+=`<rect x="${ml}" y="${mtop}" width="${pw}" height="${mh}" fill="#0a0e14" stroke="#1c2230" rx="4"/>`;
+    s+=`<line x1="${ml}" y1="${mtop+mh/2}" x2="${ml+pw}" y2="${mtop+mh/2}" stroke="#3a4250" stroke-width="0.7"/>`;
+    s+=`<text x="${ml+4}" y="${mtop+11}" fill="#8ea0bd" font-size="9.5">MACD(12,26,9) · 动能</text>`;
+    const mcw=Math.max(1.5,pw/n*0.5);
+    ks.forEach((k,q)=>{const hh=m.hist[q];if(Math.abs(hh)<mv*0.002)return;
+      const x=ml+(q+0.5)*pw/n;
+      s+=`<rect x="${(x-mcw/2).toFixed(1)}" y="${Math.min(mtop+mh/2,MY(hh)).toFixed(1)}" width="${mcw.toFixed(1)}" height="${Math.max(0.5,Math.abs(MY(hh)-(mtop+mh/2))).toFixed(1)}" fill="${hh>=0?"#f6465d":"#2ebd85"}" opacity="0.85"/>`});
+    s+=`<polyline points="${m.dif.map((v,q)=>(ml+(q+0.5)*pw/n).toFixed(1)+","+MY(v).toFixed(1)).join(" ")}" fill="none" stroke="#e8b339" stroke-width="1.1"/>`;
+    s+=`<polyline points="${m.dea.map((v,q)=>(ml+(q+0.5)*pw/n).toFixed(1)+","+MY(v).toFixed(1)).join(" ")}" fill="none" stroke="#bc8cff" stroke-width="1.1"/>`;
+  }
+  s+=`<line id="${boxId}_cv" x1="0" y1="${mt}" x2="0" y2="${mt+ph}" stroke="#e8b339" stroke-width="0.9" stroke-dasharray="3,3" opacity="0" pointer-events="none"/>`;
+  s+=`<line id="${boxId}_ch" x1="${ml}" y1="0" x2="${ml+pw}" y2="0" stroke="#e8b339" stroke-width="0.9" stroke-dasharray="3,3" opacity="0" pointer-events="none"/>`;
+  s+=`<g id="${boxId}_pt" opacity="0" pointer-events="none"><rect x="${ml+pw+2}" y="0" width="${mr-6}" height="16" fill="#58a6ff" rx="3"/><text id="${boxId}_ptt" x="${ml+pw+6}" y="12" fill="#0d1117" font-size="10" font-weight="700"></text></g>`;
+  s+="</svg>";
+  document.getElementById(boxId).innerHTML=s;
+  enableCross(boxId,ks,{n,ml,pw,mt,ph,lo,hi,W,H,dec});
+}
+function enableCross(boxId,ks,g){
+  const host=document.getElementById(boxId);
+  const svg=host.querySelector("svg");if(!svg)return;
+  let tip=host.querySelector(".ctip");
+  if(!tip){tip=document.createElement("div");tip.className="ctip";host.appendChild(tip)}
+  svg.addEventListener("mousemove",e=>{
+    const r=svg.getBoundingClientRect();
+    const vx=(e.clientX-r.left)/r.width*g.W,vy=(e.clientY-r.top)/r.height*g.H;
+    let idx=Math.round((vx-g.ml)/(g.pw/g.n)-0.5);idx=Math.max(0,Math.min(g.n-1,idx));
+    const k=ks[idx];if(!k)return;
+    const x=g.ml+(idx+0.5)*g.pw/g.n;
+    const a=host.querySelector("#"+boxId+"_cv"),b=host.querySelector("#"+boxId+"_ch"),pg=host.querySelector("#"+boxId+"_pt"),tx=host.querySelector("#"+boxId+"_ptt");
+    if(a){a.setAttribute("x1",x);a.setAttribute("x2",x);a.setAttribute("opacity",0.7)}
+    if(b&&vy>=g.mt&&vy<=g.mt+g.ph){b.setAttribute("y1",vy);b.setAttribute("y2",vy);b.setAttribute("opacity",0.45);
+      if(pg){const pr=g.hi-(vy-g.mt)/g.ph*(g.hi-g.lo);pg.setAttribute("opacity",0.95);pg.setAttribute("transform","translate(0,"+(vy-8).toFixed(1)+")");if(tx)tx.textContent=F(pr,g.dec)}
+    }else{if(b)b.setAttribute("opacity",0);if(pg)pg.setAttribute("opacity",0)}
+    const up=k.c>=k.o,col=up?"#2ebd85":"#f6465d";
+    tip.innerHTML=`<b>${fmtT(k.t,true)}</b><br>O ${F(k.o,g.dec)} H <span style="color:#2ebd85">${F(k.h,g.dec)}</span><br>L <span style="color:#f6465d">${F(k.l,g.dec)}</span> C <b style="color:${col}">${F(k.c,g.dec)}</b><br><span style="color:${col}">${up?"▲":"▼"} ${(up?"+":"")+F((k.c-k.o)/k.o*100,2)}%</span>`;
+    tip.style.display="block";
+    let lx=e.clientX-r.left+14,ly=e.clientY-r.top-10;
+    if(lx+170>r.width)lx=e.clientX-r.left-185;
+    if(ly+110>r.height)ly=r.height-115;
+    tip.style.left=Math.max(2,lx)+"px";tip.style.top=Math.max(2,ly)+"px";
+  });
+  svg.addEventListener("mouseleave",()=>{tip.style.display="none";
+    [host.querySelector("#"+boxId+"_cv"),host.querySelector("#"+boxId+"_ch"),host.querySelector("#"+boxId+"_pt")].forEach(el=>{if(el)el.setAttribute("opacity",0)})});
+}
+
+const T=ds=>new Date(ds).getTime();
+const FREEZE=T("2026-12-05T19:52:00+08:00");
+const LV={
+  capLo:41689.5, retestLo:41714.2, round40:40000, zs5Lo:43729.6,
+  zs15Lo:44153, zs15Hi:45002, aftHi:45399.9, rebHi:45903.6,
+  postLo:47457.6, oldT2:48200, old2y:50818.9
+};
+const fmtLV=x=>Math.round(x).toLocaleString("en-US");
+
+function hmStatus(kls){
+  if(!kls||kls.length<30)return null;
+  const a=kls.map(k=>[k.t,k.o,k.h,k.l,k.c]);
+  const bi=buildBiM(a),zs=buildZS(bi),m=calcMACD(a);
+  const last=kls[kls.length-1].c;
+  const lastPt=bi[bi.length-1];
+  const dir=lastPt?(lastPt.type==="顶"?"下跌笔":"上涨笔"):"—";
+  const dif=m.dif[m.dif.length-1],dea=m.dea[m.dea.length-1];
+  const cross=dif>dea?"金叉":"死叉",zero=dif>0?"零上":"零下";
+  const z=zs[zs.length-1];
+  let pos="无中枢",posCol="#66748f";
+  if(z){if(last>z.ZG){pos="上沿上方";posCol="#2ebd85"}else if(last<z.ZD){pos="下沿下方";posCol="#f6465d"}else{pos="中枢内";posCol="#f0b90b"}}
+  const h0=Math.abs(m.hist[m.hist.length-3]),h1=Math.abs(m.hist[m.hist.length-2]),h2=Math.abs(m.hist[m.hist.length-1]);
+  const mom=h2>h1&&h1>h0?"增强":(h2<h1&&h1<h0?"衰减":"持平");
+  return {dir,cross,zero,pos,posCol,mom,
+    dirCol:dir==="上涨笔"?"#2ebd85":dir==="下跌笔"?"#f6465d":"#66748f",
+    macdCol:cross==="金叉"?(zero==="零上"?"#2ebd85":"#1a8f63"):(zero==="零上"?"#b0495c":"#f6465d"),
+    momCol:mom==="增强"?"#f0883e":mom==="衰减"?"#58a6ff":"#66748f"};
+}
+async function renderHeatmap(){
+  const box=document.getElementById("heatmapCard");
+  if(!box)return;
+  const ivs=["1d","4h","1h","30m","15m","5m"];
+  const ivName={"1d":"日线","4h":"4小时","1h":"1小时","30m":"30分","15m":"15分","5m":"5分"};
+  const rows=[];
+  for(const sym of ["BTCUSDT","ETHUSDT"]){
+    const cells=await Promise.all(ivs.map(iv=>fetchK2(sym,iv,null,FREEZE,240).then(hmStatus)));
+    rows.push({sym,cells});
+  }
+  let s='<table style="border-collapse:collapse;width:100%;font-size:11.8px">';
+  s+='<tr style="color:#8ea0bd;font-size:10.5px"><td style="padding:4px;width:64px">品种</td><td style="width:60px">指标</td>';
+  ivs.forEach(iv=>s+=`<td style="padding:4px;text-align:center">${ivName[iv]}</td>`);
+  s+='</tr>';
+  const metrics=[["笔方向","dir","dirCol"],["MACD","cross","macdCol"],["中枢位置","pos","posCol"],["动能","mom","momCol"]];
+  rows.forEach(row=>{
+    const nm=row.sym==="BTCUSDT"?"BTC":"ETH";
+    metrics.forEach(([label,key,col],mi)=>{
+      s+=`<tr><td${mi===0?` rowspan="4" style="font-weight:700;color:${nm==="BTC"?"#f0b90b":"#58a6ff"};text-align:center;vertical-align:middle"`:""}>${mi===0?nm:""}</td><td style="padding:4px;color:#8ea0bd">${label}</td>`;
+      row.cells.forEach(c=>{
+        if(!c){s+='<td style="padding:4px;text-align:center;color:#66748f">—</td>';return}
+        const txt=key==="cross"?`${c.cross}·${c.zero}`:c[key];
+        s+=`<td style="padding:4px;text-align:center;font-weight:600;background:${c[col]}22;color:${c[col]};border:1px solid ${c[col]}55;border-radius:4px">${txt}</td>`;
+      });
+      s+='</tr>';
+    });
+  });
+  s+='</table>';
+  s+='<div class="tips">口径：锚定至 12/05 19:52 快照计算——BTC/ETH 日线/4h 全红（零下死叉+下沿下方），仅 30m 以下级别出现金叉修复迹象；六周期无一"上沿上方"=空头全面掌控。</div>';
+  box.innerHTML=s;
+}
+
+function makeStruct(ks){
+  const a=ks.map(k=>[k.t,k.o,k.h,k.l,k.c]);
+  const bi=buildBiM(a);
+  return {a,macd:calcMACD(a),struct:{bi,segs:buildSegs(bi),zs:buildZS(bi),lastPrice:ks[ks.length-1].c}};
+}
+
+async function load(){
+  try{
+    const now=43205;
+    renderHeatmap();
+    const k4=await fetchK2("BTCUSDT","4h",T("2026-11-12T00:00:00+08:00"),FREEZE,240);
+    const s4=makeStruct(k4);
+    draw("chart4h",k4,[
+      {t:T("2026-11-21T12:00:00+08:00"),p:55126.7,col:"#8b949e",txt:"①55,127 旧底(已破)"},
+      {t:T("2026-12-03T20:00:00+08:00"),p:50818.9,col:"#8b949e",txt:"②50,819(已破)",below:true},
+      {t:T("2026-12-05T04:00:00+08:00"),p:LV.capLo,col:"#2ebd85",txt:"③41,689|3.44x天量capitulation",below:true},
+      {t:T("2026-12-05T08:00:00+08:00"),p:LV.rebHi,col:"#f0b90b",txt:"④45,904 反弹高=颈线"},
+      {t:T("2026-12-05T18:30:00+08:00"),p:LV.retestLo,col:"#58a6ff",txt:"⑤41,714 二探|高出25点",below:true}
+    ],{title:`BTC 4h · 周线-28% capitulation:60,733→41,689(面积4,445%无背驰=恐慌宣泄) · 双底候选41,689/41,714待颈线45,904确认`,H:430,now,
+       lines:[{p:LV.oldT2,col:"#f6465d",lab:`${fmtLV(LV.oldT2)} 前T2=现阻力`,w:1.5},
+              {p:LV.rebHi,col:"#f0b90b",lab:`${fmtLV(LV.rebHi)} 双底颈线`,w:1.8},
+              {p:LV.capLo,col:"#2ebd85",lab:`${fmtLV(LV.capLo)} capitulation低`,w:1.8},
+              {p:LV.round40,col:"#f0883e",lab:`${fmtLV(LV.round40)} 整数关`,side:"r"},
+              {p:LV.old2y,col:"#8b949e",lab:`${fmtLV(LV.old2y)} 旧两年低`,side:"r"}],
+       macd:s4.macd,struct:s4.struct});
+
+    const k30=await fetchK2("BTCUSDT","30m",T("2026-12-04T12:00:00+08:00"),FREEZE,160);
+    const s30=makeStruct(k30);
+    draw("chart30m",k30,[
+      {t:T("2026-12-04T21:30:00+08:00"),p:52088,col:"#f6465d",txt:"①21:30 非农-0.6万|衰退叙事"},
+      {t:T("2026-12-05T02:00:00+08:00"),p:49316,col:"#f6465d",txt:"②02:00 破50,000",below:true},
+      {t:T("2026-12-05T04:00:00+08:00"),p:47600,col:"#f6465d",txt:"③04:00 破48,200",below:true},
+      {t:T("2026-12-05T07:00:00+08:00"),p:LV.capLo,col:"#2ebd85",txt:"④41,689 天量双长阴",below:true},
+      {t:T("2026-12-05T08:00:00+08:00"),p:LV.rebHi,col:"#f0b90b",txt:"⑤45,904 V型反弹高"},
+      {t:T("2026-12-05T18:30:00+08:00"),p:LV.retestLo,col:"#58a6ff",txt:"⑥41,714 二探不新低",below:true}
+    ],{title:`BTC 30m · 非农后第二波崩盘:50,000→48,200→41,689 · 双底候选41,689/41,714 · 颈线45,904`,H:420,now,
+       lines:[{p:LV.rebHi,col:"#f0b90b",lab:`${fmtLV(LV.rebHi)} 颈线`,w:1.8},
+              {p:LV.zs15Hi,col:"#58a6ff",lab:`${fmtLV(LV.zs15Hi)} 15m中枢上沿`,side:"r"},
+              {p:LV.capLo,col:"#f6465d",lab:`${fmtLV(LV.capLo)} 低`,w:1.8},
+              {p:LV.round40,col:"#f0883e",lab:`${fmtLV(LV.round40)}`,side:"r"}],
+       macd:s30.macd,struct:s30.struct});
+
+    const k15=await fetchK2("BTCUSDT","15m",T("2026-12-05T02:00:00+08:00"),FREEZE,120);
+    const s15=makeStruct(k15);
+    draw("chart15m",k15,[
+      {t:T("2026-12-05T07:00:00+08:00"),p:LV.capLo,col:"#2ebd85",txt:"①41,689",below:true},
+      {t:T("2026-12-05T08:00:00+08:00"),p:LV.rebHi,col:"#f0b90b",txt:"②45,904 晨高"},
+      {t:T("2026-12-05T16:30:00+08:00"),p:LV.aftHi,col:"#f6465d",txt:"③45,400 递降"},
+      {t:T("2026-12-05T18:30:00+08:00"),p:LV.retestLo,col:"#58a6ff",txt:"④41,714 二探",below:true},
+      {t:T("2026-12-05T19:30:00+08:00"),p:44307.5,col:"#f6465d",txt:"⑤44,308 顶分型回落"}
+    ],{title:"BTC 15m · 5m巨中枢20段[43,730~46,102]已升级30m级 · 现价贴下沿运行·反抽递降",H:380,now,
+       bands:[{lo:LV.zs5Lo,hi:46101.9,col:"#bc8cff",lab:"5m 20段巨中枢[43,730~46,102]（已升级）"}],
+       lines:[{p:LV.rebHi,col:"#f0b90b",lab:`${fmtLV(LV.rebHi)} 颈线`,w:1.6},
+              {p:LV.zs15Lo,col:"#58a6ff",lab:`${fmtLV(LV.zs15Lo)}`},
+              {p:LV.capLo,col:"#f6465d",lab:`${fmtLV(LV.capLo)}`,w:1.6}],
+       macd:s15.macd,struct:s15.struct});
+
+    const symCfg=[
+      ["chartETH","ETHUSDT",1372.86,0,"ETH 4h · 1,372.9 (-12.37%) · 1,322双底候选(与BTC同刻)·颈线1,424",
+        [{p:1424.31,col:"#f0b90b",lab:"1,424 颈线",w:1.6},{p:1322.17,col:"#f6465d",lab:"1,322 低",w:1.6},{p:1478.04,col:"#8b949e",lab:"1,478 前低",side:"r"}]],
+      ["chartSOL","SOLUSDT",56.25,1,"SOL 4h · 56.3 (-15.55%) · 51.74见底+8.7%·回归30m中枢[55.2~58.1]",
+        [{p:58.11,col:"#f0b90b",lab:"58.1 颈线",w:1.6},{p:51.74,col:"#f6465d",lab:"51.7 低",w:1.6},{p:62.29,col:"#8b949e",lab:"62.3",side:"r"}]],
+      ["chartBNB","BNBUSDT",430.5,1,"BNB 4h · 430.5 (-13.96%) · 398.55低点·反抽447.8·零费率",
+        [{p:447.77,col:"#f0b90b",lab:"447.8 颈线",w:1.6},{p:398.55,col:"#f6465d",lab:"398.6 低",w:1.6},{p:474.77,col:"#8b949e",lab:"474.8",side:"r"}]],
+      ["chartZEC","ZECUSDT",794.15,1,"ZEC 4h · 794.2 (-13.19%) · 985→773全回吐·30m中枢[776~859]",
+        [{p:858.88,col:"#f0b90b",lab:"858.9",w:1.5},{p:773.38,col:"#f6465d",lab:"773.4 低",w:1.6},{p:985,col:"#8b949e",lab:"985 前高",side:"r"}]],
+      ["chartTAO","TAOUSDT",142.96,1,"TAO 4h · 143.0 (-14.67%) · 130.73低·4h十段中枢向下离开·费率-0.009%",
+        [{p:148.54,col:"#f0b90b",lab:"148.5 颈线",w:1.6},{p:130.73,col:"#f6465d",lab:"130.7 低",w:1.6},{p:162,col:"#8b949e",lab:"162",side:"r"}]],
+      ["chartXAU","XAUUSDT",3791.41,0,"XAU 4h · 3,791 (+3.49%) · 3,815历史新高·股债币三杀唯避险赢家",
+        [{p:3814.83,col:"#2ebd85",lab:"3,815 新高",side:"r"},{p:3733.46,col:"#f0b90b",lab:"3,733 防守",w:1.5},{p:3652,col:"#8b949e",lab:"3,652"}]],
+      ["chartNEAR","NEARUSDT",2.683,3,"NEAR 4h · 2.683 (-17.40%) · 2.654八币最深·高beta下跌版",
+        [{p:2.903,col:"#f0b90b",lab:"2.903 颈线",w:1.6},{p:2.654,col:"#f6465d",lab:"2.654 低",w:1.6},{p:3.059,col:"#8b949e",lab:"3.059",side:"r"}]]
+    ];
+    await Promise.all(symCfg.map(async([id,sym,pNow,dec,title,lines])=>{
+      const ks=await fetchK2(sym,"4h",T("2026-11-15T00:00:00+08:00"),FREEZE,150);
+      const st=makeStruct(ks);
+      draw(id,ks,[],{title,H:290,now:pNow,dec,lines,macd:st.macd,struct:st.struct});
+    }));
+
+    const kE=k30.slice(-100);
+    const sE=makeStruct(kE);
+    draw("chartEvoB",kE,[
+      {t:T("2026-12-05T18:30:00+08:00"),p:LV.retestLo,col:"#f0b90b",txt:"①41,689~45,904宽幅|②等FOMC",below:true}
+    ],{title:"图B · 演化B(40% 主演化) · 周末薄流动性 → 41,689~45,904低位宽幅换手等12/10 FOMC",H:350,now,
+       bands:[{lo:LV.capLo,hi:LV.rebHi,col:"#f0b90b",lab:"低位宽幅区[41,689~45,904]"}],
+       lines:[{p:LV.rebHi,col:"#2ebd85",lab:`${fmtLV(LV.rebHi)} 颈线`,w:1.6},{p:LV.capLo,col:"#f6465d",lab:`${fmtLV(LV.capLo)} 低`,w:1.6}],
+       macd:sE.macd,struct:sE.struct});
+
+    draw("chartEvoC",kE,[
+      {t:T("2026-12-05T18:30:00+08:00"),p:LV.capLo,col:"#f6465d",txt:"①实体破41,689|②T1:40,000→T2:38,000区",below:true}
+    ],{title:"图C · 演化C(35%) · 周末插针/下周鹰派FOMC → 破41,689 → T1 40,000 → T2 38,000区",H:350,now,
+       lines:[{p:LV.capLo,col:"#f6465d",lab:`${fmtLV(LV.capLo)} 离开线`,w:1.8},
+              {p:LV.round40,col:"#f0883e",lab:`${fmtLV(LV.round40)} T1`},
+              {p:38000,col:"#8b949e",lab:"38,000 T2",side:"r"}],
+       macd:sE.macd,struct:sE.struct});
+
+    draw("chartEvoA",kE,[
+      {t:T("2026-12-05T08:00:00+08:00"),p:LV.rebHi,col:"#2ebd85",txt:"①放量过45,904|②回抽不破=双底确认"},
+      {t:T("2026-12-05T18:30:00+08:00"),p:LV.postLo,col:"#f0b90b",txt:"③T1:47,457→T2:48,200",below:true}
+    ],{title:"图A · 演化A(25%) · 周末守住41,714+放量过颈线45,904 → T1 47,457 → T2 48,200(修复非反转)",H:350,now,
+       lines:[{p:LV.rebHi,col:"#2ebd85",lab:`${fmtLV(LV.rebHi)} 确认线`,w:1.8},
+              {p:LV.postLo,col:"#f0b90b",lab:`${fmtLV(LV.postLo)} T1`},
+              {p:LV.oldT2,col:"#58a6ff",lab:`${fmtLV(LV.oldT2)} T2`,side:"r"}],
+       macd:sE.macd,struct:sE.struct});
+
+    renderVerdict(now);
+    document.getElementById("updTag").textContent="BTC 快照 @43,205 · 冻结于 12/05 19:52（fapi）";
+  }catch(e){
+    document.getElementById("verdict").innerHTML="⚠ "+e.message;
+    document.getElementById("updTag").textContent="数据源连接失败";
+  }
+}
+function renderVerdict(now){
+  const el=document.getElementById("verdict");
+  el.className="verdict r";
+  el.innerHTML=`🚨 <b>非农意外转负（-0.6 万 vs 预期 +8.6 万）→ 衰退叙事引爆第二波崩盘：BTC 24h -15.45%，凌晨连破 50,000→48,200，07:00 天量 capitulation 至 41,689（周线 -28%）</b>。昨日 C 剧本结果全兑现（催化错位=弱非农衰退叙事而非强非农加息）。八币 07:00 同刻见底、费率全面出清、唯 XAU 3,815 新高。41,689/41,714 双底仅 30m 候选，大级别 10/10 无背驰。周末三演化（主观）：<b>B(40%) 41,689~45,904 宽幅等 FOMC；C(35%) 破 41,689→40,000→38,000 区；A(25%) 放量过 45,904 双底确认→47,457/48,200</b>。<b>执行：零动作 + 挂 41,689 / 45,904 预警</b>。<b>本页为分析快照，不构成执行指令</b>。`;
+}
+load();
+</script>
+</body>
+</html>
