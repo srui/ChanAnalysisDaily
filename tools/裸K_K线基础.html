@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K线基础 · 结构 · 分类 · 力量 · 画法 · 折线</title>
+<style>
+  :root{
+    --bg:#faf8f2; --paper:#fffdf8; --card:#fffdf8; --line:#ddd5c3;
+    --txt:#332e24; --sub:#7c7462;
+    --up:#1f9d6c; --up-ink:#177a53; --dn:#d64550; --dn-ink:#c03a44;
+    --star:#c9860a; --star-ink:#a06f00; --focus:#3e6fb0;
+    --hand:"Kaiti SC","STKaiti","KaiTi","AR PL UKai CN",serif;
+    --grid:rgba(96,116,150,.09);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  main{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* 手绘通用：楷体 + 歪边框 + 硬阴影 */
+  h1,h2,h3,h4,.panel-title,nav a,figcaption,.sec-no,.kicker,th,footer{font-family:var(--hand)}
+  svg text{font-family:var(--hand)}
+  .sketch{
+    border:1.7px solid var(--line);
+    border-radius:12px 16px 11px 17px / 16px 11px 17px 12px;
+    box-shadow:2.5px 3.5px 0 rgba(122,110,84,.10);
+  }
+
+  /* ---------- header ---------- */
+  header{
+    text-align:center; padding:72px 20px 40px;
+    background:
+      radial-gradient(600px 300px at 18% 0%, rgba(214,69,80,.07), transparent 65%),
+      radial-gradient(600px 300px at 82% 10%, rgba(31,157,108,.06), transparent 65%);
+    border-bottom:1.5px dashed var(--line);
+  }
+  header .kicker{
+    display:inline-block; font-size:14px; letter-spacing:.32em; color:var(--star-ink);
+    border:1.6px solid rgba(201,134,10,.45); border-radius:999px 888px 999px 888px/888px 999px 888px 999px;
+    padding:4px 16px 4px 20px; margin-bottom:22px; background:rgba(201,134,10,.06);
+  }
+  header h1{font-size:clamp(30px,5vw,46px); letter-spacing:.06em; font-weight:700}
+  header h1 em{font-style:normal; color:var(--up)}
+  header p.sub{color:var(--sub); margin-top:14px; font-size:15px}
+  nav{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:30px}
+  nav a{
+    color:var(--txt); text-decoration:none; font-size:15px;
+    border:1.6px solid var(--line); background:var(--paper);
+    border-radius:11px 14px 10px 15px/14px 10px 15px 11px;
+    box-shadow:2px 2.5px 0 rgba(122,110,84,.08);
+    padding:7px 18px; transition:.2s;
+  }
+  nav a:hover{border-color:var(--star); color:var(--star-ink); transform:translateY(-2px)}
+  nav a b{color:var(--star-ink); font-weight:700; margin-right:6px}
+
+  /* ---------- section ---------- */
+  section{padding:64px 0 8px}
+  .sec-head{display:flex; align-items:baseline; gap:16px; margin-bottom:8px}
+  .sec-no{
+    font-size:13px; letter-spacing:.28em; color:var(--star-ink);
+    border:1.5px solid rgba(201,134,10,.45); background:rgba(201,134,10,.06);
+    padding:3px 10px; border-radius:8px 10px 8px 11px/10px 8px 11px 8px; white-space:nowrap;
+  }
+  h2{font-size:clamp(22px,3vw,30px); letter-spacing:.04em}
+  .sec-desc{color:var(--sub); margin-bottom:28px; max-width:760px}
+  .sec-desc strong{color:var(--txt); font-weight:600}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid; gap:16px}
+  .g5{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+  .gf{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .card{
+    background:var(--card); border:1.7px solid var(--line);
+    border-radius:12px 16px 11px 17px/16px 11px 17px 12px;
+    box-shadow:2.5px 3.5px 0 rgba(122,110,84,.10);
+    padding:20px; transition:transform .25s, border-color .25s;
+  }
+  .card:hover{transform:translateY(-4px); border-color:#c9bfa6}
+  .card .en{font-size:11px; letter-spacing:.18em; color:var(--sub); text-transform:uppercase}
+  .card h3{font-size:17.5px; margin:6px 0 8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .card p{font-size:13.5px; color:var(--sub)}
+  .card p b{color:var(--txt); font-weight:600}
+  .dot{width:8px;height:8px;border-radius:50% 47% 52% 49%/48% 52% 46% 54%;display:inline-block}
+  .figure{
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:24px 24px;
+    border:1.7px solid var(--line);
+    border-radius:14px 18px 13px 19px/18px 13px 19px 14px;
+    box-shadow:2.5px 3.5px 0 rgba(122,110,84,.10);
+    padding:22px; display:flex; flex-wrap:wrap; gap:24px; align-items:center; justify-content:center;
+  }
+  .figure figcaption{width:100%; text-align:center; color:var(--sub); font-size:13.5px; margin-top:4px}
+  .panel-title{font-size:16.5px; font-weight:700; margin:34px 0 14px; display:flex; align-items:center; gap:10px}
+  .panel-title::before{content:""; width:5px; height:17px; background:var(--star); border-radius:3px 5px 3px 6px/5px 3px 6px 3px; transform:rotate(3deg)}
+
+  /* ---------- chips ---------- */
+  .chip{font-size:11px; padding:2px 10px; border-radius:999px; border:1.3px solid; white-space:nowrap}
+  .chip.bull{color:var(--up-ink); border-color:rgba(31,157,108,.45); background:rgba(31,157,108,.07)}
+  .chip.bear{color:var(--dn-ink); border-color:rgba(214,69,80,.45); background:rgba(214,69,80,.07)}
+  .chip.neutral{color:var(--star-ink); border-color:rgba(201,134,10,.45); background:rgba(201,134,10,.07)}
+
+  /* ---------- force bar ---------- */
+  .force{margin-top:14px}
+  .force .labels{display:flex; justify-content:space-between; font-size:11.5px; margin-bottom:5px}
+  .force .labels .b{color:var(--up-ink)} .force .labels .s{color:var(--dn-ink)}
+  .force .bar{height:9px; border-radius:99px; overflow:hidden; display:flex; background:#f3eee1; border:1.3px solid #e3dcc9}
+  .force .bar i{display:block; height:100%}
+  .force .bar .fb{background:linear-gradient(90deg,#8fd4b5,#1f9d6c)}
+  .force .bar .fs{background:linear-gradient(90deg,#d64550,#eba6ad)}
+
+  /* ---------- steps ---------- */
+  .step{position:relative}
+  .step .no{
+    position:absolute; top:12px; right:16px; font-size:31px; font-weight:800; font-family:var(--hand);
+    color:rgba(201,134,10,.22); line-height:1;
+  }
+  .step h4{font-size:15px; margin-bottom:4px}
+  .step p{font-size:12.5px}
+  .step svg{display:block; margin:6px auto 4px}
+
+  table.rule{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:6px; background:var(--paper)}
+  table.rule th, table.rule td{border:1.5px dashed #d5cdb8; padding:10px 14px; text-align:left}
+  table.rule th{background:#f6f1e2; color:#6e6650; font-weight:700; white-space:nowrap}
+  table.rule td b{color:var(--txt)}
+
+  .tip{
+    margin-top:18px; padding:14px 18px; font-size:13.5px; color:#7a6f52;
+    background:#fdf6e0; border:1.6px dashed rgba(201,134,10,.5);
+    border-radius:14px 10px 15px 11px/10px 15px 11px 14px;
+  }
+  .tip b{color:var(--star-ink)}
+
+  /* ---------- PART 5 折线 → K线（交互演示） ---------- */
+  #zxDemoStage svg, .zx-k svg{width:100%; height:auto; display:block}
+  .zx-chips{margin:2px 0 10px}
+  .zx-chiprow{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 7px}
+  .zx-chiprow .lab{font-size:12.5px; color:var(--sub); min-width:108px; font-family:var(--hand)}
+  .zx-chip{font:inherit; font-size:13px; cursor:pointer; border-radius:9px 12px 8px 11px/11px 8px 12px 9px;
+    padding:3px 12px; border:1.5px solid var(--line); background:var(--paper); color:var(--txt);
+    box-shadow:1.5px 2px 0 rgba(122,110,84,.08)}
+  .zx-chip:hover{border-color:#c9bfa6}
+  .zx-chip.yang{border-color:rgba(31,157,108,.5)} .zx-chip.yin{border-color:rgba(214,69,80,.5)}
+  .zx-chip.on.yang{background:var(--up); border-color:var(--up); color:#fff}
+  .zx-chip.on.yin{background:var(--dn); border-color:var(--dn); color:#fff}
+  .zx-chip.on.dx{background:#5c564a; border-color:#5c564a; color:#fff}
+  .zx-ctl{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-top:10px}
+  .zx-btn{font:inherit; font-size:14px; font-weight:600; cursor:pointer; border-radius:9px; padding:6px 16px;
+    border:1.6px solid var(--txt); background:var(--txt); color:#fff; font-family:var(--hand)}
+  .zx-btn.ghost{background:var(--paper); color:var(--txt)}
+  .zx-ctl input[type=range]{flex:1 1 260px; accent-color:var(--focus)}
+  .zx-info{display:flex; flex-wrap:wrap; gap:8px 28px; align-items:flex-start; border-top:1.5px dashed var(--line); margin-top:14px; padding-top:12px}
+  .zx-title{font-size:17px; font-weight:700; margin:0 0 6px; font-family:var(--hand)}
+  table.zx-ohlc{border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; width:auto}
+  table.zx-ohlc th, table.zx-ohlc td{border:1.4px dashed #d5cdb8; padding:2px 10px; text-align:center}
+  table.zx-ohlc th{background:#f6f1e2; font-weight:600}
+  .zx-facts{margin:0; padding-left:18px; font-size:13.5px; color:var(--sub)}
+  .zx-story{flex:1 1 300px; margin:0; font-size:13.5px; color:var(--sub)}
+  .zx-story b.ptag{color:var(--focus)}
+  .zx-live{margin:10px 0 0; font-size:13.5px; color:var(--sub); font-variant-numeric:tabular-nums}
+  .zx-hint{margin:8px 0 0; font-size:12.5px; color:#a49a82}
+  .zx-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(232px,1fr)); gap:14px; margin-top:12px}
+  .zx-k{border:1.6px solid var(--line); border-radius:10px 13px 9px 12px/12px 9px 13px 10px; padding:10px 12px 12px;
+    background:var(--paper); cursor:pointer; transition:box-shadow .15s, border-color .15s;
+    box-shadow:1.5px 2px 0 rgba(122,110,84,.08)}
+  .zx-k:hover, .zx-k:focus{outline:none; box-shadow:0 2px 10px rgba(62,111,176,.18); border-color:#b9c8dd}
+  .zx-k h4{margin:2px 0 0; font-size:14.5px; font-family:var(--hand)}
+  .zx-k .oh{font-size:11.5px; color:var(--sub); font-variant-numeric:tabular-nums; margin:0; line-height:1.5}
+  .zx-k p{margin:5px 0 0; font-size:12.5px; line-height:1.6; color:var(--sub)}
+  .zx-k p b.ptag{color:var(--focus)}
+  .zx-k .replay{color:var(--focus); font-size:11.5px; margin-top:4px}
+  .zx-cols3{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px}
+  .zx-badge{display:inline-block; border-radius:999px; padding:0 10px; font-size:11.5px; font-weight:700; line-height:1.7; vertical-align:2px}
+  .zx-b-yang{background:rgba(31,157,108,.12); color:var(--up-ink)}
+  .zx-b-yin{background:rgba(214,69,80,.12); color:var(--dn-ink)}
+  .zx-b-dx{background:rgba(92,86,74,.12); color:#5c564a}
+  .zx-up{color:var(--up-ink); font-weight:700} .zx-dn{color:var(--dn-ink); font-weight:700}
+  table.rule tr.hl td{background:#fdf6e0; font-weight:600}
+
+  footer{margin-top:80px; padding:30px 20px 40px; text-align:center; color:#a49a82; font-size:14px; border-top:1.5px dashed var(--line)}
+
+  /* reveal animation */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1; transform:none}
+  @media (prefers-reduced-motion: reduce){ .reveal{transition:none; opacity:1; transform:none} }
+</style>
+</head>
+<body>
+
+<!-- 手绘滤镜与排线定义：feTurbulence 抖动 = 铅笔/马克笔的不均匀笔触 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="4" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough2" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="15" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- 阴线的手绘排线 -->
+    <pattern id="hatch-dn" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(-45)">
+      <line x1="1" y1="0" x2="1" y2="6" stroke="#d64550" stroke-width="1.7" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="hatch-star" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <line x1="1" y1="0" x2="1" y2="6" stroke="#c9860a" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+    </pattern>
+  </defs>
+</svg>
+
+<header>
+  <div class="kicker">裸 K 交 易 · 第 一 课</div>
+  <h1>一根K线，就是一场<em>多空战争</em>的战报</h1>
+  <p class="sub">结构五要素 &nbsp;·&nbsp; 三大分类 &nbsp;·&nbsp; 力量对比 &nbsp;·&nbsp; 从价格到K线 &nbsp;·&nbsp; 折线交互演示</p>
+  <nav>
+    <a href="#s1"><b>01</b>结构 · 五要素</a>
+    <a href="#s2"><b>02</b>分类 · 阳阴星</a>
+    <a href="#s3"><b>03</b>力量对比</a>
+    <a href="#s4"><b>04</b>画K线方法</a>
+    <a href="#s5"><b>05</b>折线 → K线</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ================= PART 1 结构 ================= -->
+<section id="s1">
+  <div class="sec-head"><span class="sec-no">PART 01</span><h2>K线的结构：五个要素</h2></div>
+  <p class="sec-desc">K线（蜡烛图）把一个时间周期内的全部成交，压缩成<strong>四个价格 + 一个周期</strong>。每根K线都是一段完整博弈的"庭审记录"：谁先出手（开）、谁笑到最后（收）、打到过哪里（高）、被砸到过哪里（低）。</p>
+
+  <div class="grid g5 reveal">
+    <div class="card"><span class="en">Open</span><h3><span class="dot" style="background:#8a8270"></span>开盘价</h3><p>周期内<b>第一笔</b>成交价，多空对决的起点。阳线画在实体<b>下沿</b>，阴线画在实体<b>上沿</b>。</p></div>
+    <div class="card"><span class="en">Close</span><h3><span class="dot" style="background:var(--star)"></span>收盘价</h3><p>周期内<b>最后一笔</b>成交价，是全周期的"终审判决"——它决定这根K线是阴是阳，也是裸K交易中<b>最重要</b>的一个价格。</p></div>
+    <div class="card"><span class="en">High</span><h3><span class="dot" style="background:var(--up)"></span>最高价</h3><p>周期内多头曾打到过的<b>最高位置</b>，即<b>上影线的顶端</b>——多头进攻的天花板。</p></div>
+    <div class="card"><span class="en">Low</span><h3><span class="dot" style="background:var(--dn)"></span>最低价</h3><p>周期内空头曾砸到过的<b>最低位置</b>，即<b>下影线的底端</b>——空头进攻的地板。</p></div>
+    <div class="card"><span class="en">Period</span><h3><span class="dot" style="background:var(--focus)"></span>周期</h3><p>形成这根K线的<b>时间框宽</b>：1m / 5m / 15m / 1h / 4h / 日 / 周 / 月。同一行情，周期不同，画出的K线<b>完全不同</b>。</p></div>
+  </div>
+
+  <div class="panel-title">阳线解剖图：实体 + 上影线 + 下影线</div>
+  <figure class="figure reveal">
+    <svg width="360" height="470" viewBox="0 0 360 470" style="max-width:100%">
+      <!-- 区域标注（左侧，手绘点线） -->
+      <g font-size="13.5" fill="#8d8570">
+        <g filter="url(#rough)">
+          <line x1="52" y1="54" x2="52" y2="140" stroke="#b3aa92" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 6"/>
+          <line x1="52" y1="148" x2="52" y2="324" stroke="#d9a93c" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 6"/>
+          <line x1="52" y1="332" x2="52" y2="406" stroke="#b3aa92" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 6"/>
+        </g>
+        <text x="38" y="97" text-anchor="middle" transform="rotate(-90 38 97)" letter-spacing="3">上影线</text>
+        <text x="38" y="237" text-anchor="middle" transform="rotate(-90 38 237)" fill="#a06f00" letter-spacing="3">实体</text>
+        <text x="38" y="370" text-anchor="middle" transform="rotate(-90 38 370)" letter-spacing="3">下影线</text>
+      </g>
+
+      <!-- K线主体：手绘空心阳线 -->
+      <g filter="url(#rough2)">
+        <line x1="148" y1="52" x2="148" y2="408" stroke="var(--up)" stroke-width="3" stroke-linecap="round"/>
+        <rect x="126" y="142" width="44" height="184" rx="2" fill="#fffdf8" stroke="var(--up)" stroke-width="2.6" stroke-linejoin="round"/>
+      </g>
+      <text x="148" y="446" text-anchor="middle" fill="var(--up-ink)" font-size="15" font-weight="700">阳线（收 &gt; 开）· 空心</text>
+
+      <!-- 价格标注（右侧手绘点线） -->
+      <g font-size="13.5" fill="#4a4436">
+        <g filter="url(#rough)">
+          <line x1="172" y1="52"  x2="220" y2="54"  stroke="#b3aa92" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 6"/>
+          <line x1="172" y1="142" x2="220" y2="144" stroke="#b3aa92" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 6"/>
+          <line x1="172" y1="326" x2="220" y2="324" stroke="#b3aa92" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 6"/>
+          <line x1="172" y1="408" x2="220" y2="410" stroke="#b3aa92" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 6"/>
+        </g>
+        <circle cx="148" cy="52" r="4" fill="var(--up)"/>
+        <text x="230" y="49" fill="var(--up-ink)" font-weight="700">最高价 High</text>
+        <text x="230" y="67" fill="#8d8570" font-size="12">上影线顶端</text>
+
+        <circle cx="148" cy="142" r="4" fill="var(--star)"/>
+        <text x="230" y="139" fill="var(--star-ink)" font-weight="700">收盘价 Close</text>
+        <text x="230" y="157" fill="#8d8570" font-size="12">阳线 = 实体上沿</text>
+
+        <circle cx="148" cy="326" r="4" fill="#5c564a"/>
+        <text x="230" y="323" fill="#4a4436" font-weight="700">开盘价 Open</text>
+        <text x="230" y="341" fill="#8d8570" font-size="12">阳线 = 实体下沿</text>
+
+        <circle cx="148" cy="408" r="4" fill="var(--dn)"/>
+        <text x="230" y="405" fill="var(--dn-ink)" font-weight="700">最低价 Low</text>
+        <text x="230" y="423" fill="#8d8570" font-size="12">下影线底端</text>
+      </g>
+    </svg>
+    <figcaption>低开高走的阳线：实体由「开盘 → 收盘」构成，影线记录盘中被打到的极值。阴线则相反：开盘价在实体上沿、收盘价在实体下沿。手绘记法：阳线空心、阴线排线涂黑。</figcaption>
+  </figure>
+
+  <div class="panel-title">周期：同一行情，不同"分辨率"</div>
+  <figure class="figure reveal">
+    <svg width="660" height="250" viewBox="0 0 660 250" style="max-width:100%">
+      <!-- 左：1根周线（空心大阳） -->
+      <g filter="url(#rough2)">
+        <line x1="70" y1="42" x2="70" y2="187" stroke="var(--up)" stroke-width="3" stroke-linecap="round"/>
+        <rect x="52" y="62" width="36" height="120" rx="2" fill="#fffdf8" stroke="var(--up)" stroke-width="2.5" stroke-linejoin="round"/>
+      </g>
+      <text x="70" y="222" text-anchor="middle" fill="var(--up-ink)" font-size="13.5" font-weight="700">1 根周线</text>
+      <text x="70" y="27" text-anchor="middle" fill="#8d8570" font-size="12">开 100 → 收 108</text>
+
+      <text x="160" y="125" text-anchor="middle" fill="var(--star-ink)" font-size="27" font-weight="700" font-family="var(--hand)">＝</text>
+
+      <!-- 右：5根日线 -->
+      <g filter="url(#rough)">
+        <line x1="238" y1="145" x2="238" y2="185" stroke="var(--up)" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="227" y="150" width="22" height="30" rx="1.5" fill="#fffdf8" stroke="var(--up)" stroke-width="2"/>
+
+        <line x1="292" y1="140" x2="292" y2="170" stroke="var(--dn)" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="281" y="150" width="22" height="15" rx="1.5" fill="url(#hatch-dn)" stroke="var(--dn)" stroke-width="2"/>
+
+        <line x1="346" y1="95" x2="346" y2="170" stroke="var(--up)" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="335" y="100" width="22" height="65" rx="1.5" fill="#fffdf8" stroke="var(--up)" stroke-width="2"/>
+
+        <line x1="400" y1="90" x2="400" y2="130" stroke="var(--dn)" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="389" y="100" width="22" height="25" rx="1.5" fill="url(#hatch-dn)" stroke="var(--dn)" stroke-width="2"/>
+
+        <line x1="454" y1="42" x2="454" y2="130" stroke="var(--up)" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="443" y="62" width="22" height="63" rx="1.5" fill="#fffdf8" stroke="var(--up)" stroke-width="2"/>
+      </g>
+      <text x="346" y="222" text-anchor="middle" fill="var(--dn-ink)" font-size="13.5" font-weight="700">5 根日线（同一走势）</text>
+      <text x="346" y="27" text-anchor="middle" fill="#8d8570" font-size="12">第一根开盘 = 周线开盘 · 最后一根收盘 = 周线收盘</text>
+
+      <path d="M 500 44 C 530 44 530 115 556 115 M 500 185 C 530 185 530 115 556 115" fill="none" stroke="#c9860a" stroke-width="1.8" stroke-linecap="round" filter="url(#rough)" opacity=".85"/>
+      <text x="566" y="112" fill="var(--star-ink)" font-size="13">端点一致</text>
+      <text x="566" y="130" fill="#8d8570" font-size="12">过程被压缩</text>
+    </svg>
+    <figcaption>一根大周期K线 = 它内部所有小周期K线的<b style="color:var(--txt)">合力</b>。周线的开/收/高/低，正好等于本周第一根日线的开盘、最后一根日线的收盘、五天中的最高与最低。</figcaption>
+  </figure>
+</section>
+
+<!-- ================= PART 2 分类 ================= -->
+<section id="s2">
+  <div class="sec-head"><span class="sec-no">PART 02</span><h2>K线的分类：阳线 · 阴线 · 星线</h2></div>
+  <p class="sec-desc">分类只看一件事：<strong>收盘价与开盘价的关系</strong>。收在开盘上方为阳，收在下方为阴，几乎原地为星。（本页采用国际惯例：<strong>绿涨红跌</strong>；A股/加密软件常相反——颜色只是习惯，<strong>关系才是本质</strong>。手绘时通常画成：阳线空心、阴线涂黑排线、星线只剩横线。）</p>
+
+  <div class="grid g3 reveal">
+    <div class="card" style="border-top:3px solid var(--up)">
+      <span class="en">Bullish</span><h3>阳线 <span class="chip bull">收盘 &gt; 开盘</span></h3>
+      <svg width="240" height="150" viewBox="0 0 240 150">
+        <g font-size="11.5" fill="#8d8570">
+          <text x="45" y="16" text-anchor="middle">大阳线</text>
+          <text x="120" y="16" text-anchor="middle">中阳线</text>
+          <text x="195" y="16" text-anchor="middle">小阳线</text>
+        </g>
+        <g filter="url(#rough)">
+          <line x1="45" y1="24" x2="45" y2="128" stroke="var(--up)" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="30" y="30" width="30" height="92" rx="1.5" fill="#fffdf8" stroke="var(--up)" stroke-width="2.2" stroke-linejoin="round"/>
+          <line x1="120" y1="30" x2="120" y2="124" stroke="var(--up)" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="105" y="46" width="30" height="62" rx="1.5" fill="#fffdf8" stroke="var(--up)" stroke-width="2.2" stroke-linejoin="round"/>
+          <line x1="195" y1="38" x2="195" y2="118" stroke="var(--up)" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="180" y="62" width="30" height="32" rx="1.5" fill="#fffdf8" stroke="var(--up)" stroke-width="2.2" stroke-linejoin="round"/>
+        </g>
+        <g font-size="11.5" fill="var(--up-ink)">
+          <text x="45" y="145" text-anchor="middle">压倒性</text>
+          <text x="120" y="145" text-anchor="middle">多头胜</text>
+          <text x="195" y="145" text-anchor="middle">小胜</text>
+        </g>
+      </svg>
+      <p>周期内<b>多头获胜</b>。实体越长，胜得越多。大阳线=多头全面进攻；小阳线=试探性上攻，优势微弱。手绘：<b>空心</b>。</p>
+    </div>
+
+    <div class="card" style="border-top:3px solid var(--dn)">
+      <span class="en">Bearish</span><h3>阴线 <span class="chip bear">收盘 &lt; 开盘</span></h3>
+      <svg width="240" height="150" viewBox="0 0 240 150">
+        <g font-size="11.5" fill="#8d8570">
+          <text x="45" y="16" text-anchor="middle">大阴线</text>
+          <text x="120" y="16" text-anchor="middle">中阴线</text>
+          <text x="195" y="16" text-anchor="middle">小阴线</text>
+        </g>
+        <g filter="url(#rough)">
+          <line x1="45" y1="24" x2="45" y2="128" stroke="var(--dn)" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="30" y="30" width="30" height="92" rx="1.5" fill="url(#hatch-dn)" stroke="var(--dn)" stroke-width="2.2" stroke-linejoin="round"/>
+          <line x1="120" y1="30" x2="120" y2="124" stroke="var(--dn)" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="105" y="46" width="30" height="62" rx="1.5" fill="url(#hatch-dn)" stroke="var(--dn)" stroke-width="2.2" stroke-linejoin="round"/>
+          <line x1="195" y1="38" x2="195" y2="118" stroke="var(--dn)" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="180" y="62" width="30" height="32" rx="1.5" fill="url(#hatch-dn)" stroke="var(--dn)" stroke-width="2.2" stroke-linejoin="round"/>
+        </g>
+        <g font-size="11.5" fill="var(--dn-ink)">
+          <text x="45" y="145" text-anchor="middle">压倒性</text>
+          <text x="120" y="145" text-anchor="middle">空头胜</text>
+          <text x="195" y="145" text-anchor="middle">小胜</text>
+        </g>
+      </svg>
+      <p>周期内<b>空头获胜</b>。开盘价在实体<b>上沿</b>、收盘价在实体<b>下沿</b>——与阳线正好相反。手绘：<b>排线涂满</b>。</p>
+    </div>
+
+    <div class="card" style="border-top:3px solid var(--star)">
+      <span class="en">Doji</span><h3>星线（十字星）<span class="chip neutral">收盘 ≈ 开盘</span></h3>
+      <svg width="240" height="150" viewBox="0 0 240 150">
+        <g font-size="11.5" fill="#8d8570">
+          <text x="40" y="16" text-anchor="middle">十字星</text>
+          <text x="100" y="16" text-anchor="middle">蜻蜓线</text>
+          <text x="160" y="16" text-anchor="middle">墓碑线</text>
+          <text x="216" y="16" text-anchor="middle">一字线</text>
+        </g>
+        <g filter="url(#rough)">
+          <line x1="40" y1="30" x2="40" y2="122" stroke="var(--star)" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="25" y="70" width="30" height="7" rx="1" fill="rgba(201,134,10,.35)" stroke="var(--star)" stroke-width="1.8"/>
+
+          <line x1="100" y1="30" x2="100" y2="122" stroke="var(--star)" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="85" y="32" width="30" height="7" rx="1" fill="rgba(201,134,10,.35)" stroke="var(--star)" stroke-width="1.8"/>
+
+          <line x1="160" y1="30" x2="160" y2="122" stroke="var(--star)" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="145" y="114" width="30" height="7" rx="1" fill="rgba(201,134,10,.35)" stroke="var(--star)" stroke-width="1.8"/>
+
+          <line x1="216" y1="30" x2="216" y2="122" stroke="var(--star)" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>
+          <rect x="201" y="71" width="30" height="5" rx="1" fill="rgba(201,134,10,.3)" stroke="var(--star)" stroke-width="1.4"/>
+        </g>
+        <g font-size="11.5" fill="var(--star-ink)">
+          <text x="40" y="145" text-anchor="middle">均衡</text>
+          <text x="100" y="145" text-anchor="middle">下影长</text>
+          <text x="160" y="145" text-anchor="middle">上影长</text>
+          <text x="216" y="145" text-anchor="middle">四价合一</text>
+        </g>
+      </svg>
+      <p>多空打平，实体缩成一条横线。经验标准：实体小于全幅的 <b>10%–15%</b> 视为星线。星线=<b>犹豫与均衡</b>，常出现在变盘窗口；长腿十字（上下影都长）多空搏杀更激烈。</p>
+    </div>
+  </div>
+
+  <div class="tip reveal"><b>记忆锚点：</b>阳线问"多头赢了多少"，阴线问"空头赢了多少"，星线问"谁都没赢——接下来谁先发力？"</div>
+</section>
+
+<!-- ================= PART 3 力量对比 ================= -->
+<section id="s3">
+  <div class="sec-head"><span class="sec-no">PART 03</span><h2>K线的力量对比：读一根K线的三个维度</h2></div>
+  <p class="sec-desc">一根K线就是一份战报。力量对比不从颜色猜，而从<strong>实体、影线、收盘位置</strong>三个维度读：</p>
+
+  <div class="grid g3 reveal">
+    <div class="card"><span class="en">Body · 胜负幅度</span><h3>实体 = 谁赢了多少</h3><p>实体是开盘到收盘的<b>净战果</b>。实体越长，获胜方优势越大；实体可以忽略，说明胜负未分。</p></div>
+    <div class="card"><span class="en">Shadow · 受阻证据</span><h3>影线 = 谁在哪里受阻</h3><p><b>上影线长</b>：多头冲高被空头打回，上方抛压重；<b>下影线长</b>：空头砸盘被多头收复，下方承接强。影线是"进攻失败的伤口"。</p></div>
+    <div class="card"><span class="en">Close · 控制权</span><h3>收盘位置 = 谁最终控盘</h3><p>把K线从最低到最高分十等分：收在<b>顶端</b>＝多头完全控盘；收在<b>底端</b>＝空头完全控盘；收在中部＝双方各让一步。</p></div>
+  </div>
+
+  <div class="panel-title">常见形态的力量速查（多 vs 空）</div>
+  <div class="grid gf reveal" id="formGallery"></div>
+
+  <div class="tip reveal"><b>提醒：</b>同样的形状，出现在高位和低位含义可能相反（如高位长下影 vs 低位长下影）；单根K线只是证据之一，裸K交易更看<b>位置 + 组合 + 关键位</b>，不要仅凭一根K线重仓下注。</div>
+</section>
+
+<!-- ================= PART 4 画法 ================= -->
+<section id="s4">
+  <div class="sec-head"><span class="sec-no">PART 04</span><h2>如何根据价格画出K线：四步法</h2></div>
+  <p class="sec-desc">任何一段价格序列，都能按下述四步"蒸馏"成一根K线。</p>
+
+  <div class="grid g4 reveal">
+    <div class="card step"><span class="no">1</span>
+      <h4>选定周期，取四价</h4>
+      <p>锁定时间框宽，取：<b>O</b>=首笔、<b>C</b>=末笔、<b>H</b>=最高、<b>L</b>=最低。</p>
+      <svg width="170" height="140" viewBox="0 0 170 140">
+        <path d="M15 95 L38 78 L60 88 L82 50 L104 66 L126 34 L150 44" fill="none" stroke="#3e6fb0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"/>
+        <g filter="url(#rough)">
+          <circle cx="15" cy="95" r="4.5" fill="#5c564a"/>
+          <circle cx="126" cy="34" r="4.5" fill="var(--up)"/>
+          <circle cx="60" cy="88" r="4.5" fill="var(--dn)"/>
+          <circle cx="150" cy="44" r="4.5" fill="var(--star)"/>
+        </g>
+        <g font-size="11.5">
+          <text x="15" y="118" text-anchor="middle" fill="#4a4436">O 开</text>
+          <text x="126" y="20" text-anchor="middle" fill="var(--up-ink)">H 高</text>
+          <text x="68" y="104" fill="var(--dn-ink)">L 低</text>
+          <text x="150" y="30" text-anchor="middle" fill="var(--star-ink)">C 收</text>
+        </g>
+      </svg>
+    </div>
+    <div class="card step"><span class="no">2</span>
+      <h4>比较开收，定阴阳</h4>
+      <p>C &gt; O → 阳线（空心）；C &lt; O → 阴线（涂黑）；C ≈ O → 星线。</p>
+      <svg width="170" height="140" viewBox="0 0 170 140">
+        <g font-size="13" fill="#4a4436">
+          <text x="60" y="30" text-anchor="middle">100 <tspan fill="var(--up-ink)" font-weight="700">&lt;</tspan> 104 ？</text>
+          <text x="112" y="30" text-anchor="middle">104 <tspan fill="var(--dn-ink)" font-weight="700">&lt;</tspan> 100 ？</text>
+        </g>
+        <g filter="url(#rough)">
+          <line x1="60" y1="48" x2="60" y2="112" stroke="var(--up)" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="46" y="56" width="28" height="48" rx="1.5" fill="#fffdf8" stroke="var(--up)" stroke-width="2"/>
+          <line x1="112" y1="48" x2="112" y2="112" stroke="var(--dn)" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="98" y="56" width="28" height="48" rx="1.5" fill="url(#hatch-dn)" stroke="var(--dn)" stroke-width="2"/>
+        </g>
+        <g font-size="11.5">
+          <text x="60" y="130" text-anchor="middle" fill="var(--up-ink)">收高 → 阳（空心）</text>
+          <text x="112" y="130" text-anchor="middle" fill="var(--dn-ink)">收低 → 阴（涂黑）</text>
+        </g>
+      </svg>
+    </div>
+    <div class="card step"><span class="no">3</span>
+      <h4>先画影线（高 → 低）</h4>
+      <p>从最高价到最低价画一条细线，这是K线的<b>骨架</b>，定了这根K线的总高度。</p>
+      <svg width="170" height="140" viewBox="0 0 170 140">
+        <g filter="url(#rough)">
+          <line x1="85" y1="30" x2="85" y2="118" stroke="#8d8570" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="70" y1="30" x2="100" y2="30" stroke="var(--up)" stroke-width="1.6" stroke-linecap="round" opacity=".65"/>
+          <line x1="70" y1="118" x2="100" y2="118" stroke="var(--dn)" stroke-width="1.6" stroke-linecap="round" opacity=".65"/>
+        </g>
+        <g font-size="11.5">
+          <text x="112" y="34" fill="var(--up-ink)">H 104</text>
+          <text x="112" y="122" fill="var(--dn-ink)">L 97</text>
+          <text x="85" y="134" text-anchor="middle" fill="#8d8570">一条线贯穿高低</text>
+        </g>
+      </svg>
+    </div>
+    <div class="card step"><span class="no">4</span>
+      <h4>再画实体（开 ↔ 收）</h4>
+      <p>在开盘与收盘之间补上矩形。阳线开在下收在上；阴线开在上收在下。完成。</p>
+      <svg width="170" height="140" viewBox="0 0 170 140">
+        <g filter="url(#rough)">
+          <line x1="85" y1="30" x2="85" y2="118" stroke="var(--up)" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="67" y="50" width="36" height="48" rx="1.5" fill="#fffdf8" stroke="var(--up)" stroke-width="2.2" stroke-linejoin="round"/>
+          <line x1="52" y1="98" x2="78" y2="98" stroke="#b3aa92" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 5"/>
+          <line x1="52" y1="50" x2="78" y2="50" stroke="#b3aa92" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 5"/>
+        </g>
+        <g font-size="11">
+          <text x="46" y="102" text-anchor="end" fill="#4a4436">O 100</text>
+          <text x="46" y="54" text-anchor="end" fill="var(--star-ink)">C 104</text>
+          <text x="85" y="134" text-anchor="middle" fill="var(--up-ink)">一根阳线诞生</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="panel-title">实例演算</div>
+  <figure class="figure reveal" style="align-items:flex-start">
+    <svg width="230" height="300" viewBox="0 0 230 300">
+      <g filter="url(#rough2)">
+        <line x1="95" y1="40" x2="95" y2="262" stroke="var(--up)" stroke-width="3" stroke-linecap="round"/>
+        <rect x="70" y="96" width="50" height="120" rx="2" fill="#fffdf8" stroke="var(--up)" stroke-width="2.5" stroke-linejoin="round"/>
+      </g>
+      <g font-size="12.5" fill="#4a4436">
+        <g filter="url(#rough)">
+          <line x1="122" y1="40" x2="144" y2="42" stroke="#b3aa92" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="2 5"/>
+          <line x1="122" y1="96" x2="144" y2="98" stroke="#b3aa92" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="2 5"/>
+          <line x1="122" y1="216" x2="144" y2="214" stroke="#b3aa92" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="2 5"/>
+          <line x1="122" y1="262" x2="144" y2="264" stroke="#b3aa92" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="2 5"/>
+        </g>
+        <text x="152" y="44" fill="var(--up-ink)" font-weight="700">H 108</text>
+        <text x="152" y="100" fill="var(--star-ink)" font-weight="700">C 105</text>
+        <text x="152" y="220" fill="#4a4436" font-weight="700">O 100</text>
+        <text x="152" y="266" fill="var(--dn-ink)" font-weight="700">L 95</text>
+        <text x="52" y="70" text-anchor="end" fill="#8d8570">上影 3</text>
+        <text x="52" y="160" text-anchor="end" fill="#8d8570">实体 5</text>
+        <text x="52" y="243" text-anchor="end" fill="#8d8570">下影 5</text>
+      </g>
+    </svg>
+    <div style="flex:1;min-width:280px">
+      <table class="rule">
+        <tr><th>已知价格</th><td>开盘 <b>100</b> · 最高 <b>108</b> · 最低 <b>95</b> · 收盘 <b>105</b></td></tr>
+        <tr><th>① 定阴阳</th><td>105 &gt; 100 → <b style="color:var(--up-ink)">阳线</b>（空心）</td></tr>
+        <tr><th>② 画影线</th><td>从 108 到 95 画细线（全幅 13 元）</td></tr>
+        <tr><th>③ 画实体</th><td>100 → 105 画空心矩形（实体 5 元）</td></tr>
+        <tr><th>④ 读力量</th><td>收在全幅 <b>77%</b> 分位，偏多；但上影+下影共 8 元 > 实体 5 元 → <b>盘中争夺激烈</b>，多头优势并不干净</td></tr>
+      </table>
+    </div>
+    <figcaption style="order:3">画完之后别急着看颜色下结论——顺手把力量也读了，这才是"画K线"的真正目的。</figcaption>
+  </figure>
+
+  <div class="panel-title">实战案例：15分钟图 · 16:00 这根K线</div>
+  <div class="tip"><b>行情还原：</b>16:00 强势开盘 2528.09，盘中多次上攻日线布林带中轨 2550 一线未破，最高仅至 2546.7；随后弱势回落，收盘恰好回到开盘价 2528.09——多头忙满15分钟，颗粒无收。<br><b>颜色判定：</b>K线颜色只看「收盘 vs 开盘」，与盘中走势强弱无关——本例收盘＝开盘（C ≥ O 计阳），所以画成<b>绿色空心</b>；"弱势"体现在 18.6 点长上影与贴地板的收盘分位上，而不是颜色上。</div>
+  <figure class="figure reveal" style="align-items:flex-start">
+    <!-- 左：15分钟内的逐笔折线 -->
+    <svg id="caseChart" width="660" height="300" viewBox="0 0 660 300" style="flex:3;min-width:320px">
+      <!-- 网格与价格刻度 -->
+      <g stroke="#e5ddc9" stroke-width="1">
+        <line x1="40" y1="250" x2="610" y2="250"/><line x1="40" y1="187.1" x2="610" y2="187.1"/>
+        <line x1="40" y1="124.3" x2="610" y2="124.3"/>
+      </g>
+      <g font-size="10.5" fill="#a49a82">
+        <text x="616" y="253">2520</text><text x="616" y="190">2530</text><text x="616" y="127">2540</text>
+        <text x="40" y="272">16:00</text><text x="230" y="272" text-anchor="middle">16:05</text>
+        <text x="420" y="272" text-anchor="middle">16:10</text><text x="610" y="272" text-anchor="end">16:15</text>
+      </g>
+      <!-- 布林中轨压力线 -->
+      <g filter="url(#rough)">
+        <line x1="40" y1="61.4" x2="610" y2="61.4" stroke="var(--dn)" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 6"/>
+      </g>
+      <text x="46" y="52" fill="var(--dn-ink)" font-size="12.5">日线布林带中轨 2550 · 三次试探均未触及</text>
+      <!-- 开盘=收盘 参考点线 -->
+      <g filter="url(#rough)">
+        <line x1="40" y1="199.2" x2="610" y2="199.2" stroke="#b3aa92" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="2 6"/>
+      </g>
+      <!-- 逐笔折线（JS生成） -->
+      <path id="caseArea" fill="rgba(62,111,176,.06)"/>
+      <path id="caseLine" fill="none" stroke="#3e6fb0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"/>
+      <!-- 关键点标注 -->
+      <g filter="url(#rough)">
+        <circle cx="40"   cy="199.2" r="4.2" fill="#5c564a"/>
+        <circle cx="131.9" cy="136.2" r="4.2" fill="#fffdf8" stroke="#c9860a" stroke-width="2"/>
+        <circle cx="297.4" cy="105.4" r="4.2" fill="#fffdf8" stroke="#c9860a" stroke-width="2"/>
+        <circle cx="444.5" cy="82.2"  r="4.5" fill="var(--dn)"/>
+        <circle cx="573.3" cy="207.3" r="4.2" fill="var(--up)"/>
+        <circle cx="610"  cy="199.2" r="4.5" fill="var(--up)"/>
+      </g>
+      <g font-size="11.5">
+        <text x="52" y="192" fill="#4a4436">开 2528.09</text>
+        <text x="108" y="122" fill="var(--star-ink)">① 冲 2538 回落</text>
+        <text x="252" y="92" fill="var(--star-ink)">② 冲 2543 回落</text>
+        <text x="380" y="70" fill="var(--dn-ink)" font-weight="700">③ 最高 2546.7 · 距中轨差 3.3</text>
+        <text x="540" y="226" fill="var(--up-ink)" text-anchor="end">低 2526.8</text>
+        <text x="604" y="182" fill="var(--up-ink)" text-anchor="end" font-weight="700">收 2528.09 · 回到原点</text>
+      </g>
+    </svg>
+
+    <!-- 右：蒸馏出的那一根K线 -->
+    <svg width="300" height="380" viewBox="0 0 300 380" style="flex:2;min-width:260px">
+      <!-- 中轨参考 -->
+      <g filter="url(#rough)">
+        <line x1="28" y1="68.7" x2="185" y2="68.7" stroke="var(--dn)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 5"/>
+      </g>
+      <text x="120" y="60" fill="var(--dn-ink)" font-size="11.5">布林中轨 2550</text>
+      <!-- 距离标注 -->
+      <g filter="url(#rough)">
+        <line x1="205" y1="68.7" x2="205" y2="100.6" stroke="#a49a82" stroke-width="1.3" stroke-linecap="round"/>
+        <line x1="199" y1="68.7" x2="211" y2="68.7" stroke="#a49a82" stroke-width="1.3" stroke-linecap="round"/>
+        <line x1="199" y1="100.6" x2="211" y2="100.6" stroke="#a49a82" stroke-width="1.3" stroke-linecap="round"/>
+      </g>
+      <text x="213" y="88" fill="#a49a82" font-size="10.5">差 3.3 未破</text>
+      <!-- K线：长上影十字星 -->
+      <g filter="url(#rough2)">
+        <line x1="85" y1="100.6" x2="85" y2="292.9" stroke="var(--up)" stroke-width="3" stroke-linecap="round"/>
+        <rect x="63" y="277" width="44" height="7" rx="1.5" fill="#fffdf8" stroke="var(--up)" stroke-width="2.2"/>
+      </g>
+      <!-- 价格标注（右侧） -->
+      <g filter="url(#rough)">
+        <line x1="109" y1="100.6" x2="150" y2="100.6" stroke="#b3aa92" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 5"/>
+        <line x1="109" y1="280.5" x2="150" y2="280.5" stroke="#b3aa92" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 5"/>
+        <line x1="109" y1="292.9" x2="150" y2="292.9" stroke="#b3aa92" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 5"/>
+      </g>
+      <g font-size="11.5">
+        <text x="156" y="104" fill="var(--dn-ink)" font-weight="700">H 2546.7</text>
+        <text x="156" y="284" fill="var(--up-ink)" font-weight="700">O = C 2528.09</text>
+        <text x="156" y="296" fill="var(--up-ink)" font-weight="700">L 2526.8</text>
+      </g>
+      <!-- 区间标注（左侧） -->
+      <g filter="url(#rough)">
+        <line x1="46" y1="103" x2="46" y2="278" stroke="#b3aa92" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 6"/>
+      </g>
+      <g font-size="11" fill="#8d8570">
+        <text x="38" y="190" text-anchor="middle" transform="rotate(-90 38 190)" letter-spacing="2">上影 18.6</text>
+        <text x="38" y="298" text-anchor="end">下影 1.3</text>
+      </g>
+      <text x="150" y="330" text-anchor="middle" fill="var(--up-ink)" font-size="14" font-weight="700">长上影十字星 · C ≥ O 计阳 → 绿色空心</text>
+      <text x="150" y="352" text-anchor="middle" fill="#8d8570" font-size="11.5">实体 0 点 · 收盘贴着全幅地板 · 弱势藏在影线里，不在颜色上</text>
+    </svg>
+
+    <!-- 解读 -->
+    <div style="flex:2;min-width:280px">
+      <table class="rule">
+        <tr><th>提取四价</th><td>O <b>2528.09</b> · H <b>2546.7</b> · L <b>2526.8</b>* · C <b>2528.09</b></td></tr>
+        <tr><th>定颜色</th><td>C = O 2528.09，按软件惯例 <b style="color:var(--up-ink)">C ≥ O 计为阳线 → 绿色空心</b>；收盘从未低于开盘，绝不可能是红色</td></tr>
+        <tr><th>定形态</th><td>实体为 0 → 本质仍是<b style="color:var(--star-ink)">十字星</b>；长上影 + 微下影 → 墓碑线（变体）</td></tr>
+        <tr><th>实体</th><td><b>0 点</b>——表面打平，多头忙满15分钟颗粒无收</td></tr>
+        <tr><th>上影</th><td><b>18.6 点</b>（占全幅 93%）：三次冲击 2550 全部被打回，上方抛压的实证</td></tr>
+        <tr><th>收盘位置</th><td>全幅底部 ≈6% 分位：看似均衡，<b>实际空头控盘</b></td></tr>
+        <tr><th>结论</th><td>"强势开盘"只是表象——压力位下方的长上影十字星是<b>典型弱势信号</b>，警惕向下变盘</td></tr>
+      </table>
+      <div class="force">
+        <div class="labels"><span class="b">多 35%</span><span class="s">空 65%</span></div>
+        <div class="bar"><i class="fb" style="width:35%"></i><i class="fs" style="flex:1"></i></div>
+      </div>
+    </div>
+    <figcaption style="order:3">*最低价原文未给出，按"弱势回落、贴近开盘价收盘"假设为盘中低点 2526.8。折线是这15分钟的"过程证据"，K线是它的"判决书"——过程再热闹，四价一取，一根墓碑线说明一切。</figcaption>
+  </figure>
+</section>
+
+<!-- ================= PART 5 折线 → K线 ================= -->
+<section id="s5">
+  <div class="sec-head"><span class="sec-no">PART 05</span><h2>K线背后的折线：一根K线是怎么"长"出来的</h2></div>
+  <p class="sec-desc">PART 04 讲了"怎么画"，这一部分回答"从哪来"：K线是从一段<strong>盘中折线</strong>里蒸馏出来的。折线先涨还是先跌、来回了几次，K线都不记录——所以同一根K线背后，可以有很多条完全不同的折线。</p>
+
+  <div class="tip reveal"><b>核心一句话：</b>一根K线 = 一段时间（比如 5 分钟）里成交价格的折线，压缩成 <b>4 个数字</b>：开盘、最高、最低、收盘。<b>没有记录的</b>：先后顺序、来回的次数、每一刻的价格。</div>
+
+  <div class="panel-title">主舞台：折线走一遍，K线长出来</div>
+  <div class="card reveal">
+    <div class="zx-chips" id="zxDemoChips"></div>
+    <div id="zxDemoStage"></div>
+    <div class="zx-ctl">
+      <button class="zx-btn" id="zxPlay">▶ 重播</button>
+      <button class="zx-btn ghost" id="zxAlt">换一种走法</button>
+      <input type="range" id="zxScrub" min="0" max="1000" value="1000" aria-label="时间进度">
+    </div>
+    <div class="zx-info">
+      <div><p class="zx-title" id="zxTitle"></p><table class="zx-ohlc" id="zxTable"></table></div>
+      <ul class="zx-facts" id="zxFacts"></ul>
+      <p class="zx-story" id="zxStory"></p>
+    </div>
+    <p class="zx-live" id="zxLive"></p>
+    <p class="zx-hint">留意右边的K线会跟着现价变色：现价高于开盘是阳线（绿），低于开盘是阴线（红）——与 PART 02 的分类规则完全一致；拖动滑块可以一帧一帧看。</p>
+  </div>
+
+  <div class="panel-title">图鉴：涨跌不同的K线，背后的折线长什么样</div>
+  <p class="sec-desc">每张小图里，蓝色折线是盘中走势，半透明的K线压在它上面；空心圆点是开盘、实心圆点是收盘、小黑点是最高与最低。点击任意一张可以重播。</p>
+  <div id="zxGallery" class="reveal"></div>
+
+  <div class="panel-title">同一根K线，不同的走法</div>
+  <p class="sec-desc">每一行三张图的K线完全相同（开、高、低、收四个数一模一样），但盘中折线完全不同——区别只在于先涨后跌，还是先跌后涨。这是"K线不记录过程"最直观的证据。</p>
+  <div id="zxAltRows" class="reveal"></div>
+
+  <div class="panel-title">从折线到K线：对照表</div>
+  <div class="card reveal">
+    <table class="rule">
+      <tr><th>K线的部位</th><th>来自折线的哪里</th><th>以锤形线为例（开 102.00 · 高 102.60 · 低 99.60 · 收 102.40）</th></tr>
+      <tr><td>实体颜色</td><td>收盘价 对比 开盘价：高于是阳线（绿），低于是阴线（红）</td><td>102.40 &gt; 102.00 → <b style="color:var(--up-ink)">阳线</b></td></tr>
+      <tr><td>实体高度</td><td>收盘价 − 开盘价 的绝对值</td><td>|102.40 − 102.00| = 0.40</td></tr>
+      <tr><td>上影线</td><td>最高价 到 实体上沿</td><td>102.60 − 102.40 = 0.20</td></tr>
+      <tr><td>下影线</td><td>实体下沿 到 最低价</td><td>102.00 − 99.60 = 2.40</td></tr>
+      <tr class="hl"><td>没有记录的</td><td>先后顺序、来回的次数、每一刻的价格</td><td>先跌后涨？先涨后跌？看不出来</td></tr>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer>熊猫讲裸K · 学习笔记 · K线基础：结构 · 分类 · 力量 · 画法 · 折线</footer>
+
+<script>
+/* ============================================================
+   Part 3 形态画廊（数据驱动 · 手绘风渲染）
+   ============================================================ */
+const FORMS = [
+  {name:'光头光脚大阳线', o:132,c:34,h:24,l:142, bull:0.90, tag:'强多头', cls:'bull', kind:'bull',
+   d:'开盘即最低、收盘即最高，空头全程无还手之力。实体越大，多头越强。'},
+  {name:'大阳线（带小影）', o:130,c:40,h:26,l:146, bull:0.80, tag:'多头占优', cls:'bull', kind:'bull',
+   d:'长实体 + 短影线：多头大胜，盘中小有反复但不影响结局。'},
+  {name:'长下影阳线', o:110,c:42,h:28,l:150, bull:0.70, tag:'多头 · 有承接', cls:'bull', kind:'bull',
+   d:'空头一度砸出长下影，却被多头全部收复并收高——下方买盘强劲。'},
+  {name:'锤子线', o:104,c:88,h:34,l:150, bull:0.62, tag:'下有支撑', cls:'bull', kind:'bull',
+   d:'小实体悬在顶部、长下影探底：砸盘被完整接住，空头进攻失败。'},
+  {name:'十字星', o:86,c:82,h:28,l:146, bull:0.50, tag:'均衡 · 变盘窗', cls:'neutral', kind:'star',
+   d:'开收几乎重合，多空精确打平。上下影越长，搏杀越激烈，变盘意味越浓。'},
+  {name:'长上影阳线', o:130,c:96,h:22,l:138, bull:0.45, tag:'冲高受阻', cls:'neutral', kind:'bull',
+   d:'虽收阳，但长上影说明高位抛压沉重，多头的进攻被打了回来。'},
+  {name:'射击之星（阴）', o:70,c:92,h:20,l:102, bull:0.25, tag:'空头 · 抛压重', cls:'bear', kind:'bear',
+   d:'冲高后收在低位：上影是多头败退的伤口，若出现在高位常是转弱信号。'},
+  {name:'光头光脚大阴线', o:34,c:132,h:24,l:142, bull:0.10, tag:'强空头', cls:'bear', kind:'bear',
+   d:'开盘即最高、收盘即最低，多头全程被压制。实体越大，空头越强。'}
+];
+(function renderForms(){
+  const box = document.getElementById('formGallery');
+  const UP='#1f9d6c', DN='#d64550', STAR='#c9860a';
+  FORMS.forEach(f=>{
+    // 手绘规范：阳线空心、阴线排线、星线黄色小实体
+    let stroke, fill;
+    if(f.kind==='star'){ stroke=STAR; fill='rgba(201,134,10,.28)'; }
+    else if(f.kind==='bull'){ stroke=UP; fill='#fffdf8'; }
+    else { stroke=DN; fill='url(#hatch-dn)'; }
+    const top = Math.min(f.o,f.c), h = Math.max(4, Math.abs(f.c-f.o));
+    const bullPct = Math.round(f.bull*100);
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.innerHTML =
+      '<h3 style="font-size:15px">'+f.name+' <span class="chip '+f.cls+'">'+f.tag+'</span></h3>'+
+      '<svg width="110" height="150" viewBox="0 0 110 160" style="display:block;margin:2px auto 6px">'+
+        '<g filter="url(#rough)">'+
+        '<line x1="40" y1="'+f.h+'" x2="40" y2="'+f.l+'" stroke="'+stroke+'" stroke-width="2.4" stroke-linecap="round"/>'+
+        '<rect x="22" y="'+top+'" width="36" height="'+h+'" rx="2" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.2" stroke-linejoin="round"/>'+
+        '</g>'+
+      '</svg>'+
+      '<p>'+f.d+'</p>'+
+      '<div class="force"><div class="labels"><span class="b">多 '+bullPct+'%</span><span class="s">空 '+(100-bullPct)+'%</span></div>'+
+      '<div class="bar"><i class="fb" style="width:'+bullPct+'%"></i><i class="fs" style="flex:1"></i></div></div>';
+    box.appendChild(el);
+  });
+})();
+
+/* ============================================================
+   实战案例折线：15分钟 · 16:00 → 16:15（32笔价格，还原三次上攻）
+   坐标映射与 SVG 中一致：x = 40 + i*570/31，y = 250 - (p-2520)*220/35
+   ============================================================ */
+(function(){
+  const data = [
+    2528.09, 2529.5, 2531.8, 2534.2, 2536.0, 2538.1, 2536.5, 2533.0, 2530.2,   // 第一波：冲 2538 回落
+    2531.5, 2533.8, 2536.5, 2539.2, 2541.6, 2543.0, 2540.8, 2537.0, 2533.5,   // 第二波：冲 2543 回落
+    2534.8, 2538.0, 2541.5, 2544.9, 2546.7, 2545.0, 2541.0, 2536.5, 2532.0,   // 第三波：摸高 2546.7 后回落
+    2530.5, 2528.5, 2526.8, 2527.5, 2528.09                                     // 尾盘回踩低点，收在开盘价
+  ];
+  const X0 = 40, X1 = 610, Y1 = 250, P0 = 2520, SPAN = 35;   // 价格 2520..2555 → y 250..30
+  const x = i => X0 + i*(X1-X0)/(data.length-1);
+  const y = p => Y1 - (p-P0)*220/SPAN;
+  let d = '';
+  data.forEach((p,i)=>{ d += (i?'L':'M') + x(i).toFixed(1) + ' ' + y(p).toFixed(1) + ' '; });
+  document.getElementById('caseLine').setAttribute('d', d.trim());
+  document.getElementById('caseArea').setAttribute('d', d.trim() + ' L ' + X1 + ' ' + Y1 + ' L ' + X0 + ' ' + Y1 + ' Z');
+})();
+
+/* 入场动画 */
+(function(){
+  const io = new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+</script>
+
+<script>
+/* ============================================================
+   PART 05 · K线背后的折线：交互演示（折线 → K线）
+   数据：每根K线给出 开o 高h 低l 收c；折线 pts 是"价格位置"——
+   1=最高价，0=最低价，首尾 'O'/'C' 表示开盘/收盘；时间按点数均分。
+   ============================================================ */
+(function(){
+const DATA = [
+  // ---------- 阳线：收盘 > 开盘 ----------
+  { id:'y1', group:'阳线', name:'光头光脚大阳线', o:100.0, h:103.8, l:100.0, c:103.8,
+    paths:[ { tag:'一路上行', story:'开盘价就是最低价，之后每一段小回踩都不破开盘价，最后收在最高点——所以它没有上下影线。',
+      pts:['O',.09,.17,.14,.28,.38,.34,.48,.60,.56,.70,.80,.77,.89,.95,'C'] } ] },
+  { id:'y2', group:'阳线', name:'带上下影线的阳线', o:100.0, h:103.4, l:98.9, c:102.6,
+    paths:[ { tag:'下探 → 拉升 → 回落', story:'先小幅冲高，再砸出最低价（下影线的来源），然后一路拉到最高价（上影线的来源），最后回落一部分收盘。',
+      pts:['O',.36,.22,.42,.12,0,.10,.30,.22,.48,.70,1,.86,'C'] } ] },
+  { id:'y3', group:'阳线', name:'锤形线', o:102.0, h:102.6, l:99.6, c:102.4,
+    paths:[
+      { tag:'走法 A：先跌后涨', story:'开盘后一路下探，砸出很低的最低价，然后全部收复并略超过开盘价。长下影线就是"下探后收回"的那一段。',
+        pts:['O',.62,.70,.45,.28,.12,0,.10,.30,.22,.48,.68,.85,1,.90,'C'] },
+      { tag:'走法 B：先冲高、再砸低、再拉回', story:'先小幅冲到最高价，再一路砸到最低价，最后又拉回到开盘价上方。K线和走法 A 一模一样。',
+        pts:['O',.90,1,.70,.45,.15,0,.20,.40,.60,.75,.85,'C'] },
+      { tag:'走法 C：二次探底', story:'砸到最低 → 反弹 → 再砸回同一个最低价 → 拉到最高 → 小幅回落收盘。来回了几次，K线没记录。',
+        pts:['O',.55,.30,.05,0,.25,.40,.10,0,.30,.55,.80,1,.92,'C'] } ] },
+  { id:'y4', group:'阳线', name:'倒锤线', o:100.0, h:103.0, l:99.8, c:100.6,
+    paths:[ { tag:'探底 → 冲高 → 回落', story:'开盘后先小幅探到最低价，再一路冲到最高价（长上影线的来源），然后几乎全部跌回，最后收在略高于开盘价的位置。',
+      pts:['O',.10,.04,0,.18,.40,.62,.85,1,.78,.55,.62,.38,.30,'C'] } ] },
+  { id:'y5', group:'阳线', sec:'小K线', name:'小阳线', o:100.0, h:100.9, l:99.6, c:100.5,
+    paths:[ { tag:'来回震荡', story:'上上下下来回穿梭，摸过最高也探过最低，最后收在略高于开盘价的地方。振幅小、实体小。',
+      pts:['O',.55,.35,.75,1,.60,.30,0,.35,.55,.40,.75,.60,'C'] } ] },
+  // ---------- 阴线：收盘 < 开盘 ----------
+  { id:'d1', group:'阴线', name:'光头光脚大阴线', o:103.0, h:103.0, l:99.6, c:99.6,
+    paths:[ { tag:'一路下行', story:'开盘价就是最高价，之后每次反弹都过不了开盘价，最后收在最低点。所以它没有上下影线。',
+      pts:['O',.90,.79,.83,.66,.52,.57,.40,.30,.34,.18,.10,'C'] } ] },
+  { id:'d2', group:'阴线', name:'带上下影线的阴线', o:102.6, h:103.3, l:99.7, c:100.4,
+    paths:[ { tag:'冲高 → 下跌 → 反弹', story:'先冲到最高价（上影线的来源），然后一路下跌砸出最低价（下影线的来源），最后小幅反弹收盘，但仍低于开盘价。',
+      pts:['O',.92,1,.80,.60,.70,.40,.20,0,.15,.35,.28,'C'] } ] },
+  { id:'d3', group:'阴线', name:'流星线', o:100.4, h:103.2, l:99.8, c:100.0,
+    paths:[
+      { tag:'走法 A：先冲高、后回落', story:'开盘后一路冲到最高价（长上影线），然后几乎全部跌回、探到最低价，收在略低于开盘价的位置。',
+        pts:['O',.30,.25,.55,.78,1,.80,.60,.45,.25,.08,0,'C'] },
+      { tag:'走法 B：先探底、再冲高、再回落', story:'先探到最低价，再一路冲到最高价，然后跌回来、收在开盘价下方。K线和走法 A 一模一样。',
+        pts:['O',.05,0,.20,.45,.70,1,.75,.50,.30,.12,'C'] },
+      { tag:'走法 C：冲高 → 回落 → 再冲高 → 砸下', story:'冲到最高 → 回落 → 再冲一次（略低）→ 最后砸到最低价附近收盘。',
+        pts:['O',.50,.80,1,.70,.55,.75,.85,.50,.25,.05,0,'C'] } ] },
+  { id:'d4', group:'阴线', name:'上吊线', o:100.8, h:101.2, l:98.2, c:100.3,
+    paths:[ { tag:'下探 → 收回 → 回落', story:'开盘后大幅下探（长下影线的来源），全部收复并略超过开盘价，但最后又跌回来，收在开盘价下方。',
+      pts:['O',.65,.72,.40,.20,0,.15,.35,.55,.70,.90,1,.80,'C'] } ] },
+  { id:'d5', group:'阴线', sec:'小K线', name:'小阴线', o:100.0, h:100.8, l:99.5, c:99.6,
+    paths:[ { tag:'来回震荡', story:'上上下下来回穿梭，收尾前还探了一下最低价，最后收在略低于开盘价的地方。振幅小、实体小。',
+      pts:['O',.55,.75,1,.60,.35,.70,.45,.20,0,'C'] } ] },
+  // ---------- 十字星：收盘 = 开盘 ----------
+  { id:'x1', group:'十字星', sec:'小K线', name:'十字星', o:100.0, h:101.6, l:98.6, c:100.0,
+    paths:[ { tag:'上去、下来、回到原点', story:'先冲到最高价，再砸到最低价，最后回到开盘价收盘。开盘 = 收盘，实体缩成一条横线。',
+      pts:['O',.65,.50,.72,1,.70,.50,.25,0,.25,.45,.60,'C'] } ] },
+];
+const GROUP_NOTE = {
+  '阳线':'收盘价高于开盘价，画成绿色。盘中可以先跌得很难看，只要收回去就是阳线。',
+  '阴线':'收盘价低于开盘价，画成红色。盘中可以先涨得很漂亮，只要最后跌回去就是阴线。',
+};
+const SECTIONS = [
+  { key:'阳线', chip:'阳线', title:'收盘 > 开盘', note:GROUP_NOTE['阳线'], pick: c => c.group === '阳线' && !c.sec },
+  { key:'阴线', chip:'阴线', title:'收盘 < 开盘', note:GROUP_NOTE['阴线'], pick: c => c.group === '阴线' && !c.sec },
+  { key:'小K线', chip:'小K线 / 十字星', title:'收盘 ≈ 开盘（实体很小）',
+    note:'共同点是收盘离开盘很近：小阳线收在开盘价上方一点（绿），小阴线收在下方一点（红），十字星正好收在开盘价上（实体缩成一条线）。',
+    pick: c => c.sec === '小K线' },
+];
+
+/* ---------- 纯计算 ---------- */
+const EPS = 1e-9;
+const span = c => c.h - c.l;
+const price = (c, u) => c.l + u*span(c);
+const fmt = v => v.toFixed(2);
+const timeStr = t => { const s = Math.round(t*300); return `${Math.floor(s/60)}分${String(s%60).padStart(2,'0')}秒`; };
+
+/* ---------- 调色（与本页手绘风一致） ---------- */
+const INK='#332e24', MUTED='#7c7462', NEUT='#8d8570', AXIS='#c9bfa6',
+      LINE='#ddd5c3', PATH='#3e6fb0', UP='#1f9d6c', DN='#d64550', STAR='#c9860a', PAPER='#fffdf8';
+const colorOf = c => c.c > c.o + EPS ? UP : c.c < c.o - EPS ? DN : STAR;
+
+/* ---------- SVG 工具 ---------- */
+const SVGNS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(SVGNS, tag);
+  if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function put(node, attrs){ for (const k in attrs) node.setAttribute(k, attrs[k]); }
+function label(parent, s, attrs){ const n = el('text', attrs, parent); n.textContent = s; return n; }
+function scaleY(L, c){
+  const pad = span(c)*.09, lo = c.l - pad, hi = c.h + pad;
+  return p => L.top + (hi - p)/(hi - lo)*(L.bottom - L.top);
+}
+function pathStr(L, c, partial, y){
+  return partial.map(q => `${(L.left + q.t*(L.right - L.left)).toFixed(1)},${y(price(c, q.u)).toFixed(1)}`).join(' ');
+}
+function drawDot(g, x, y, r, fill, stroke){
+  return el('circle', { cx:x.toFixed(1), cy:y.toFixed(1), r, fill, stroke, 'stroke-width':1.6 }, g);
+}
+function resolve(c, raw){
+  return raw.map((v, i) => ({ t: i/(raw.length-1),
+    u: v === 'O' ? (c.o - c.l)/span(c) : v === 'C' ? (c.c - c.l)/span(c) : v }));
+}
+function stateAt(c, pts, t){
+  const n = pts.length - 1;
+  let partial;
+  if (t <= 0) partial = [pts[0]];
+  else if (t >= 1) partial = pts.slice();
+  else {
+    const f = t*n, i = Math.min(n-1, Math.floor(f));
+    partial = pts.slice(0, i+1).concat([{ t, u: pts[i].u + (pts[i+1].u - pts[i].u)*(f-i) }]);
+  }
+  let hiI = 0, loI = 0;
+  partial.forEach((q, k) => { if (q.u > partial[hiI].u) hiI = k; if (q.u < partial[loI].u) loI = k; });
+  return { partial, hiI, loI, cur: price(c, partial[partial.length-1].u) };
+}
+
+/* ---------- 主舞台：左边折线，右边K线 ---------- */
+function buildStage(box){
+  const L = { W:930, H:474, left:104, right:730, top:36, bottom:392, cx:842, bw:40 };
+  const svg = el('svg', { viewBox:`0 0 ${L.W} ${L.H}`, role:'img', 'aria-label':'盘中折线与它留下的K线' }, box);
+  const g = { levels: el('g', {}, svg), marks: el('g', {}, svg) };
+  label(svg, '盘中走势（这根K线内部的时间）', { x:L.left, y:20, 'font-size':13, 'font-weight':700, fill:INK });
+  label(svg, '收完之后留下的K线', { x:L.cx, y:20, 'font-size':13, 'font-weight':700, fill:INK, 'text-anchor':'middle' });
+  const mid = (L.right + L.cx)/2;
+  el('line', { x1:mid, x2:mid, y1:L.top-12, y2:L.bottom+16, stroke:LINE, 'stroke-dasharray':'2 5' }, svg);
+  el('line', { x1:L.left, x2:L.right, y1:L.bottom+10, y2:L.bottom+10, stroke:AXIS }, svg);
+  [[0,'0:00 开盘'],[.25,'1:15'],[.5,'2:30'],[.75,'3:45'],[1,'5:00 收盘']].forEach(([t, s]) => {
+    const x = L.left + t*(L.right - L.left);
+    el('line', { x1:x, x2:x, y1:L.bottom+6, y2:L.bottom+14, stroke:AXIS }, svg);
+    label(svg, s, { x, y:L.bottom+32, 'font-size':11.5, fill:MUTED, 'text-anchor': t === 0 ? 'start' : t === 1 ? 'end' : 'middle' });
+  });
+  g.halo = el('polyline', { fill:'none', stroke:PAPER, 'stroke-width':6, 'stroke-linejoin':'round', 'stroke-linecap':'round' }, svg);
+  g.path = el('polyline', { fill:'none', stroke:PATH, 'stroke-width':2.4, 'stroke-linejoin':'round', 'stroke-linecap':'round' }, svg);
+  g.link = el('line', { stroke:PATH, 'stroke-width':1.2, 'stroke-dasharray':'4 4', 'stroke-opacity':.8 }, svg);
+  g.wick = el('line', { 'stroke-width':2.6, 'stroke-linecap':'round' }, svg);
+  g.body = el('rect', { x:L.cx - L.bw/2, width:L.bw, rx:1.5, 'fill-opacity':.9 }, svg);
+  g.head = el('circle', { r:5, fill:PATH, stroke:PAPER, 'stroke-width':2 }, svg);
+  g.cap = label(svg, '', { x:L.cx, y:L.bottom+32, 'font-size':12, 'font-weight':700, 'text-anchor':'middle', fill:INK });
+  return { L, g };
+}
+function drawLevels(st, c){
+  const { L, g } = st, y = scaleY(L, c);
+  g.levels.textContent = '';
+  const groups = [];
+  [['开',c.o],['高',c.h],['低',c.l],['收',c.c]].sort((a, b) => b[1] - a[1]).forEach(x => {
+    const last = groups[groups.length-1];
+    if (last && Math.abs(y(last[0][1]) - y(x[1])) < 15) last.push(x); else groups.push([x]);
+  });
+  groups.forEach(gr => {
+    const p = gr[0][1], same = gr.every(x => Math.abs(x[1] - p) < EPS);
+    if (same) {
+      el('line', { x1:L.left-8, x2:L.W-14, y1:y(p).toFixed(1), y2:y(p).toFixed(1), stroke:'#b3aa92', 'stroke-dasharray':'4 5', 'stroke-opacity':.65 }, g.levels);
+      label(g.levels, `${gr.map(x => x[0]).join(' = ')} ${fmt(p)}`, { x:L.left-16, y:(y(p)+4).toFixed(1), 'font-size':11.5, fill:MUTED, 'text-anchor':'end' });
+    } else {
+      gr.forEach((x, k) => {
+        const yy = y(x[1]), off = (k - (gr.length-1)/2)*15;
+        el('line', { x1:L.left-8, x2:L.W-14, y1:yy.toFixed(1), y2:yy.toFixed(1), stroke:'#b3aa92', 'stroke-dasharray':'4 5', 'stroke-opacity':.65 }, g.levels);
+        label(g.levels, `${x[0]} ${fmt(x[1])}`, { x:L.left-16, y:(yy+4+off).toFixed(1), 'font-size':11.5, fill:MUTED, 'text-anchor':'end' });
+      });
+    }
+  });
+}
+function renderStage(st, c, pts, t, live){
+  const { L, g } = st, y = scaleY(L, c), x = v => L.left + v*(L.right - L.left);
+  const s = stateAt(c, pts, t), last = s.partial.length - 1, done = t >= 1;
+  const str = pathStr(L, c, s.partial, y);
+  put(g.path, { points:str }); put(g.halo, { points:str });
+
+  const cur = s.cur, dir = cur > c.o + EPS ? 1 : cur < c.o - EPS ? -1 : 0;
+  const col = done ? colorOf(c) : dir > 0 ? UP : dir < 0 ? DN : NEUT;
+  const top = Math.max(c.o, cur), bot = Math.min(c.o, cur);
+  put(g.wick, { x1:L.cx, x2:L.cx, y1:y(price(c, s.partial[s.hiI].u)).toFixed(1), y2:y(price(c, s.partial[s.loI].u)).toFixed(1), stroke:col });
+  put(g.body, { y:y(top).toFixed(1), height:Math.max(1.6, y(bot) - y(top)).toFixed(1), fill:col, stroke:col });
+  put(g.link, { x1:x(t).toFixed(1), y1:y(cur).toFixed(1), x2:L.cx - L.bw/2 - 4, y2:y(cur).toFixed(1), opacity: done ? 0 : 1 });
+  put(g.head, { cx:x(t).toFixed(1), cy:y(cur).toFixed(1), fill: done ? colorOf(c) : PATH });
+  g.cap.textContent = done ? `收盘：${c.group}` : dir > 0 ? '此刻：阳线' : dir < 0 ? '此刻：阴线' : '此刻：平盘';
+  g.cap.setAttribute('fill', col === NEUT ? INK : col);
+
+  g.marks.textContent = '';
+  drawDot(g.marks, x(0), y(c.o), 4, PAPER, PATH);
+  if (s.hiI > 0 && (s.hiI < last || !done)){
+    const q = s.partial[s.hiI];
+    if (s.hiI < last) drawDot(g.marks, x(q.t), y(price(c, q.u)), 3.4, INK, PAPER);
+    label(g.marks, '高', { x:Math.min(L.right-8, Math.max(L.left+8, x(q.t))).toFixed(1), y:(y(price(c, q.u))-11).toFixed(1),
+      'font-size':12, 'font-weight':700, 'text-anchor':'middle', fill:INK });
+  }
+  if (s.loI > 0 && (s.loI < last || !done)){
+    const q = s.partial[s.loI];
+    if (s.loI < last) drawDot(g.marks, x(q.t), y(price(c, q.u)), 3.4, INK, PAPER);
+    label(g.marks, '低', { x:Math.min(L.right-8, Math.max(L.left+8, x(q.t))).toFixed(1), y:(y(price(c, q.u))+19).toFixed(1),
+      'font-size':12, 'font-weight':700, 'text-anchor':'middle', fill:INK });
+  }
+  if (live) live.textContent = done
+    ? `第 ${timeStr(1)} ｜ 收盘价 ${fmt(c.c)} ｜ K线定型：${c.group}`
+    : `第 ${timeStr(t)} ｜ 现价 ${fmt(cur)} ｜ 此刻这根K线是${dir > 0 ? '阳线（现价高于开盘）' : dir < 0 ? '阴线（现价低于开盘）' : '十字（现价等于开盘）'}`;
+}
+
+/* ---------- 小图：折线在后，半透明K线压在前 ---------- */
+function buildMini(box){
+  const L = { W:250, H:148, left:16, right:234, top:14, bottom:132, cx:125, bw:24 };
+  const svg = el('svg', { viewBox:`0 0 ${L.W} ${L.H}`, role:'img', 'aria-label':'盘中折线与K线' }, box);
+  const g = {};
+  g.halo = el('polyline', { fill:'none', stroke:PAPER, 'stroke-width':5, 'stroke-linejoin':'round', 'stroke-linecap':'round' }, svg);
+  g.path = el('polyline', { fill:'none', stroke:PATH, 'stroke-width':2, 'stroke-linejoin':'round', 'stroke-linecap':'round' }, svg);
+  g.wick = el('line', { 'stroke-width':2, 'stroke-linecap':'round', 'stroke-opacity':.7 }, svg);
+  g.body = el('rect', { x:L.cx - L.bw/2, width:L.bw, 'fill-opacity':.2, 'stroke-width':2, 'stroke-opacity':.9 }, svg);
+  g.marks = el('g', {}, svg);
+  g.head = el('circle', { r:3.6, fill:PATH, stroke:PAPER, 'stroke-width':1.5 }, svg);
+  return { L, g };
+}
+function renderMini(st, c, pts, t){
+  const { L, g } = st, y = scaleY(L, c), x = v => L.left + v*(L.right - L.left);
+  const s = stateAt(c, pts, t), last = s.partial.length - 1, done = t >= 1;
+  const str = pathStr(L, c, s.partial, y);
+  put(g.path, { points:str }); put(g.halo, { points:str });
+  const cur = s.cur, dir = cur > c.o + EPS ? 1 : cur < c.o - EPS ? -1 : 0;
+  const col = done ? colorOf(c) : dir > 0 ? UP : dir < 0 ? DN : NEUT;
+  const top = Math.max(c.o, cur), bot = Math.min(c.o, cur);
+  put(g.wick, { x1:L.cx, x2:L.cx, y1:y(price(c, s.partial[s.hiI].u)).toFixed(1), y2:y(price(c, s.partial[s.loI].u)).toFixed(1), stroke:col });
+  put(g.body, { y:y(top).toFixed(1), height:Math.max(1.4, y(bot) - y(top)).toFixed(1), fill:col, stroke:col });
+  put(g.head, { cx:x(t).toFixed(1), cy:y(cur).toFixed(1), fill: done ? colorOf(c) : PATH });
+  g.marks.textContent = '';
+  drawDot(g.marks, x(0), y(c.o), 3.4, PAPER, PATH);
+  if (s.hiI > 0 && s.hiI < last) drawDot(g.marks, x(s.partial[s.hiI].t), y(price(c, s.partial[s.hiI].u)), 2.8, INK, PAPER);
+  if (s.loI > 0 && s.loI < last) drawDot(g.marks, x(s.partial[s.loI].t), y(price(c, s.partial[s.loI].u)), 2.8, INK, PAPER);
+}
+
+/* ---------- 播放 ---------- */
+const reduceMotion = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function animate(view){
+  cancelAnimationFrame(view.raf);
+  if (reduceMotion) { view.render(1); return; }
+  const t0 = performance.now(), dur = 3600;
+  view.render(0);
+  const step = now => {
+    const t = Math.min(1, (now - t0)/dur);
+    view.render(t);
+    if (t < 1) view.raf = requestAnimationFrame(step);
+  };
+  view.raf = requestAnimationFrame(step);
+}
+const groupCls = g => g === '阳线' ? 'yang' : g === '阴线' ? 'yin' : 'dx';
+const badgeHtml = g => `<span class="zx-badge zx-b-${groupCls(g)}">${g}</span>`;
+const dirCls = c => c.c > c.o + EPS ? 'zx-up' : c.c < c.o - EPS ? 'zx-dn' : '';
+
+function init(){
+  const stage = buildStage(document.getElementById('zxDemoStage'));
+  const $ = id => document.getElementById(id);
+  const chips = $('zxDemoChips'), slider = $('zxScrub'), btnAlt = $('zxAlt'), live = $('zxLive');
+  let cur = null, pi = 0;
+  const view = { raf:0, render: t => { renderStage(stage, cur, resolve(cur, cur.paths[pi].pts), t, live); slider.value = Math.round(t*1000); } };
+
+  SECTIONS.forEach(sec => {
+    const row = document.createElement('div'); row.className = 'zx-chiprow';
+    row.innerHTML = `<span class="lab">${sec.chip}</span>`;
+    DATA.filter(sec.pick).forEach(c => {
+      const b = document.createElement('button');
+      b.className = `zx-chip ${groupCls(c.group)}`; b.textContent = c.name; b.dataset.id = c.id;
+      b.addEventListener('click', () => select(c.id, 0));
+      row.appendChild(b);
+    });
+    chips.appendChild(row);
+  });
+  function updateInfo(){
+    const p = cur.paths[pi], cls = dirCls(cur);
+    $('zxTitle').innerHTML = `${badgeHtml(cur.group)} ${cur.name}`;
+    $('zxTable').innerHTML = `<tr><th>开盘</th><th>最高</th><th>最低</th><th>收盘</th></tr>
+      <tr><td>${fmt(cur.o)}</td><td>${fmt(cur.h)}</td><td>${fmt(cur.l)}</td><td class="${cls}">${fmt(cur.c)}</td></tr>`;
+    const body = cur.c - cur.o;
+    $('zxFacts').innerHTML = [
+      `实体：<b class="${cls}">${body >= 0 ? '+' : '−'}${fmt(Math.abs(body))}</b>（收盘 − 开盘）`,
+      `上影线：${fmt(cur.h - Math.max(cur.o, cur.c))}（最高 − 实体上沿）`,
+      `下影线：${fmt(Math.min(cur.o, cur.c) - cur.l)}（实体下沿 − 最低）`,
+    ].map(s => `<li>${s}</li>`).join('');
+    $('zxStory').innerHTML = `<b class="ptag">${p.tag}</b>　${p.story}`;
+  }
+  function select(id, pathIdx, autoplay = true){
+    cur = DATA.find(d => d.id === id); pi = pathIdx;
+    chips.querySelectorAll('.zx-chip').forEach(b => b.classList.toggle('on', b.dataset.id === id));
+    const n = cur.paths.length;
+    btnAlt.hidden = n < 2;
+    btnAlt.textContent = n < 2 ? '换一种走法' : `换一种走法（${pi+1}/${n}）`;
+    drawLevels(stage, cur); updateInfo();
+    if (autoplay) animate(view); else view.render(1);
+  }
+  $('zxPlay').addEventListener('click', () => animate(view));
+  btnAlt.addEventListener('click', () => select(cur.id, (pi+1) % cur.paths.length));
+  slider.addEventListener('input', () => { cancelAnimationFrame(view.raf); view.render(slider.value/1000); });
+
+  /* 图鉴 */
+  const gallery = $('zxGallery');
+  function miniCard(c, p, hint){
+    const div = document.createElement('div');
+    div.className = 'zx-k'; div.tabIndex = 0; div.setAttribute('role', 'button'); div.setAttribute('aria-label', `${c.name}，点击重播`);
+    div.innerHTML = `<h4>${c.name} ${badgeHtml(c.group)}</h4><p class="oh">开 ${fmt(c.o)} · 高 ${fmt(c.h)} · 低 ${fmt(c.l)} · 收 ${fmt(c.c)}</p><div class="fig"></div>
+      <p><b class="ptag">${p.tag}</b></p><p>${p.story}</p><p class="replay">${hint}</p>`;
+    const st = buildMini(div.querySelector('.fig'));
+    const v = { raf:0, render: t => renderMini(st, c, resolve(c, p.pts), t) };
+    v.render(1);
+    const go = () => animate(v);
+    div.addEventListener('click', go);
+    div.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    return div;
+  }
+  SECTIONS.forEach(sec => {
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = `<h3>${badgeHtml(sec.key === '小K线' ? '十字星' : sec.key)} ${sec.title}</h3><p style="font-size:13px;color:var(--sub);margin:0 0 4px">${sec.note}</p>`;
+    const grid = document.createElement('div'); grid.className = 'zx-grid'; card.appendChild(grid);
+    DATA.filter(sec.pick).forEach(c => grid.appendChild(miniCard(c, c.paths[0], '点击重播')));
+    gallery.appendChild(card);
+  });
+
+  /* 同一根K线，不同的走法 */
+  const altRows = $('zxAltRows');
+  DATA.filter(c => c.paths.length > 1).forEach(c => {
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = `<h3>${badgeHtml(c.group)} ${c.name}：下面三张是同一根K线</h3>
+      <p style="font-size:13px;color:var(--sub);margin:0 0 4px">开 ${fmt(c.o)} · 高 ${fmt(c.h)} · 低 ${fmt(c.l)} · 收 ${fmt(c.c)}，四个数完全相同，K线也完全相同；不同的只有盘中折线。</p>`;
+    const row = document.createElement('div'); row.className = 'zx-cols3'; card.appendChild(row);
+    c.paths.forEach(p => row.appendChild(miniCard(c, p, '点击重播')));
+    altRows.appendChild(card);
+  });
+
+  select('y1', 0);
+}
+if (typeof document !== 'undefined') init();
+})();
+</script>
+</body>
+</html>
