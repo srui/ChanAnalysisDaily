@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>反转K的五个条件（多头 / 空头）· 不是 AND，能怎么组合</title>
+<style>
+:root{--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--paper:#f6f5f1;--accent:#b45309;
+  --up:#2f9e44;--dn:#e03131;--ok:#2f9e44;--no:#e8590c;--wick:#2563eb;--ov:#7048e8;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:15px/1.75 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px;}
+header h1{font-size:26px;margin:0 0 6px;}
+.sub{color:var(--muted);margin:0;font-size:13.5px;}
+.note{background:#fdf6e3;border:1px solid #f0e0b0;border-radius:10px;padding:12px 16px;margin:18px 0;font-size:14px;}
+.note b{color:#92400e;}
+.note p{margin:4px 0;}
+h2{font-size:20px;margin:36px 0 4px;padding-bottom:8px;border-bottom:2px solid var(--ink);}
+.h2sub{color:var(--muted);font-size:13.5px;margin:0 0 14px;}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;
+  box-shadow:0 1px 2px rgba(0,0,0,.04);}
+.card h3{margin:2px 0 6px;font-size:16.5px;}
+.card p{margin:6px 0;font-size:14.5px;}
+svg{width:100%;height:auto;display:block;} svg text{font-family:inherit;}
+.legend{font-size:13px;color:var(--muted);margin:8px 0 0;}
+.wk{color:var(--wick);font-weight:700;} .ov{color:var(--ov);font-weight:700;}
+table.map{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0;}
+table.map th,table.map td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top;}
+table.map th{background:#f3f4f6;white-space:nowrap;}
+table.map td.n{white-space:nowrap;font-weight:700;}
+table.map td .cr{display:block;margin-top:5px;font-size:12.5px;color:var(--muted);line-height:1.6;}
+.hdir{font-size:14px;font-weight:700;color:var(--accent);margin-left:8px;}
+/* 方向开关（吸顶） */
+.dirbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;
+  margin:14px 0 2px;padding:9px 0;background:var(--paper);border-bottom:1px solid var(--line);}
+.dirbar .lab{font-size:14px;font-weight:700;}
+.dirbar .hint{font-size:12.5px;color:var(--muted);}
+.dirsw{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff;}
+.dirsw button{font:inherit;font-size:14.5px;font-weight:600;padding:3px 18px;border:0;background:#fff;color:var(--ink);cursor:pointer;}
+.dirsw button.on{background:var(--ink);color:#fff;}
+/* 主舞台 */
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px;}
+.tg{font:inherit;font-size:14px;cursor:pointer;border-radius:999px;padding:3px 14px;border:1.5px solid var(--no);
+  background:#fff5f0;color:#8b2e0b;font-weight:600;}
+.tg:hover{box-shadow:0 1px 5px rgba(0,0,0,.12);}
+.tg.on{border-color:var(--ok);background:#eefcf1;color:#1b6e2f;}
+.num{display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;text-align:center;
+  font-size:13px;font-weight:700;color:#fff;background:var(--ok);margin-right:2px;}
+.tg .num{background:var(--no);}
+.tg.on .num{background:var(--ok);}
+.cur{font-size:14.5px;margin:0 0 10px;color:#374151;}
+.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(296px,1fr));gap:12px;margin-top:12px;}
+.row{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fff;}
+.row.off{background:#fafafa;border-style:dashed;}
+.rh{display:flex;align-items:center;gap:8px;font-size:15px;}
+.row.off .num{background:var(--no);}
+.verdict{margin-left:auto;font-weight:700;font-size:13.5px;white-space:nowrap;}
+.verdict.ok{color:var(--ok);} .verdict.no{color:var(--no);}
+.row ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:#374151;font-variant-numeric:tabular-nums;line-height:1.65;}
+.row li{margin:1px 0;}
+.m{font-style:normal;font-weight:700;margin-left:5px;}
+.m.ok{color:var(--ok);} .m.no{color:var(--no);}
+/* 组合全景 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:14px;}
+.k{border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;background:#fff;cursor:pointer;transition:box-shadow .15s;}
+.k:hover,.k:focus{outline:none;box-shadow:0 2px 10px rgba(37,99,235,.18);border-color:#bfdbfe;}
+.k.on{border-color:var(--accent);box-shadow:0 0 0 2px #fde4c8 inset;}
+.k .fig{margin:2px 0 4px;}
+.k p{margin:4px 0 0;font-size:13px;line-height:1.6;color:#374151;}
+.k .go{color:var(--accent);font-size:12px;margin-top:2px;}
+.st{display:flex;gap:6px;margin:2px 0 6px;}
+.s{width:25px;height:25px;line-height:25px;border-radius:50%;text-align:center;font-size:13px;font-weight:700;color:#fff;}
+.s.ok{background:var(--ok);} .s.no{background:var(--no);opacity:.5;}
+/* 关系 */
+ol.rel{margin:4px 0;padding-left:22px;}
+ol.rel li{margin:12px 0;font-size:14.5px;}
+.jump{font:inherit;font-size:13px;cursor:pointer;border-radius:6px;padding:1px 10px;border:1px solid var(--accent);
+  background:#fff;color:var(--accent);font-weight:600;margin-left:4px;}
+.jump:hover{background:#fdf6e3;}
+footer{margin-top:36px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px;}
+@media print{.card,.k,.row{break-inside:avoid;} body{background:#fff;} .dirbar{position:static;}}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+<h1>反转K的五个条件：不是 AND，那能怎么组合？</h1>
+<p class="sub">多头 / 空头两版 ｜ 五条逐项打勾 ｜ 每个方向 32 种组合各配一张图 ｜ 绿涨红跌</p>
+</header>
+
+<div class="note">
+<p><b>结论一：五条之间两两都不矛盾。</b>按下面的口径，32 种组合（从全中到全不中）都能画出来，第三部分每组都画了。</p>
+<p><b>结论二：32 = 16 × 2。</b>①②③⑤ 说的是信号K自己（以及它和前几根的关系），④ 说的是它后面那一根。信号K先有 16 种可能，后面跟不跟强入场K再各乘 2。</p>
+<p><b>结论三：有两处不是简单的“各管各的”。</b>⑤ 已经包含了①的后半句；对阳线来说，②和③同时成立时，要么⑤成立，要么开盘跌到前三根最低点附近或更低。空头版把方向反过来，结论一样。详见第四部分。</p>
+</div>
+
+<div class="dirbar">
+  <span class="lab">方向</span>
+  <div class="dirsw" id="dirsw" role="group" aria-label="方向">
+    <button type="button" data-dir="1" class="on" aria-pressed="true">多头反转K</button>
+    <button type="button" data-dir="-1" aria-pressed="false">空头反转K</button>
+  </div>
+  <span class="hint">第一部分两版都列出来；第二、三、四部分按这里选的方向显示。</span>
+</div>
+
+<h2>一、五个条件各管什么（两版原句并排）</h2>
+<div class="card">
+<table class="map">
+<tr><th>编号</th><th>多头版原句</th><th>空头版原句</th><th>管的是哪根K</th></tr>
+<tr><td class="n">①</td>
+  <td>开盘接近或低于前一根K线的收盘，收盘高于自身开盘以及前一根K线的收盘<span class="cr">口径：开盘 ≤ 前收盘 + 0.10；收盘 &gt; 开盘；收盘 &gt; 前收盘</span></td>
+  <td>开盘接近或高于前一根K线收盘，收盘大幅低于前一根K线收盘。<span class="cr">口径：开盘 ≥ 前收盘 − 0.10；收盘 &lt; 开盘；收盘比前收盘低 0.50 以上（“大幅”）</span></td>
+  <td>信号K 对 前一根</td></tr>
+<tr><td class="n">②</td>
+  <td>下影线达到K线高度的大约1/3~1/2，没有上影线或很短。<span class="cr">口径：下影线 ÷ 全高 在 33%–50% 之间；上影线 ≤ 全高的 5%</span></td>
+  <td>上影线达到K线高度的大约1/3~1/2，没有下影线或很短。<span class="cr">口径：上影线 ÷ 全高 在 33%–50% 之间；下影线 ≤ 全高的 5%</span></td>
+  <td>信号K 自身</td></tr>
+<tr><td class="n">③</td>
+  <td>与前一根或数根K线没有太多重叠。<span class="cr">口径：信号K 落在前 3 根共同区间内的高度 ≤ 全高的一半</span></td>
+  <td>与前一根或数根K线没有太多重叠。<span class="cr">口径：同多头版</span></td>
+  <td>信号K 对 前几根</td></tr>
+<tr><td class="n">④</td>
+  <td>信号K线的后一根K线不是十字星内包K线，而是强入场K线(多头趋势K线，实体相对较长、影线较短)<span class="cr">口径：后一根是阳线，实体 ≥ 其全高的 60%，且不是内包（最高价越过信号K的最高价）</span></td>
+  <td>信号K线的后一根K线不是十字星内包K线，而是强入场K线(空头趋势K线，实体相对较长、影线较短)。<span class="cr">口径：后一根是阴线，实体 ≥ 其全高的 60%，且不是内包（最低价跌破信号K的最低价）</span></td>
+  <td>后一根</td></tr>
+<tr><td class="n">⑤</td>
+  <td>收盘反转了一根以上K线的收盘和高点(即收于其上方)。<span class="cr">口径：收盘 &gt; 前面至少 1 根的最高价</span></td>
+  <td>收盘反转了一根以上K线的收盘和低点(即收于其下方)。<span class="cr">口径：收盘 &lt; 前面至少 1 根的最低价</span></td>
+  <td>信号K 对 前几根</td></tr>
+</table>
+<p class="legend">两版的三处措辞差别：① 空头版多了“大幅”两个字，而且没写“收盘低于自身开盘”（这一句由另外半句自然推出）；多头版①的句尾原文在这里被截断，我按“……以及前一根K线的<b>收盘</b>”补全；其余只是方向词对调。</p>
+<p class="legend">关于口径：原句里的“接近”“大幅”“很短”“太多”“相对较长”都是模糊词。为了能画出来、能逐条打勾，上面定了数值，是我定的，不是原句给的。换一套口径，个别组合的 ✓/✗ 会变；每张图都标了实际数值，你可以按自己的口径重新判断。</p>
+<p class="legend">关于前三根：多头版的例子共用一段回调里的三根小阴线（最高 102.50，最低 99.80，前收盘 100.00，前一根高点 101.20）；空头版的例子是它上下翻转得到的，也就是一段反弹里的三根小阳线（最高 100.20，最低 97.50，前收盘 100.00，前一根低点 98.80）。这样组合之间可以直接比较。</p>
+</div>
+
+<h2 id="stageTop">二、逐组看：点开关，任意组合都画得出来</h2>
+<p class="h2sub">五个开关就是五条条件：亮绿是“中”，橙是“不中”。点一下切换，图和下面的逐条判定会跟着换。</p>
+<div class="card">
+  <div class="toggles" id="toggles"></div>
+  <p class="cur" id="cur"></p>
+  <div id="stage"></div>
+  <p class="legend">读图：灰色带 = 前三根共同覆盖的区间；空心点 = 信号K的开盘，实心点 = 收盘；<span class="wk">蓝色括号</span> = 信号K的影线；<span class="ov">紫色括号</span> = 信号K和前三根重叠的部分。虚线是前收盘和前一根的高点（空头版是低点）两个参照位。</p>
+  <div class="panel" id="panel"></div>
+</div>
+
+<h2>三、32 种组合全景<span class="hdir" id="galDir"></span></h2>
+<p class="h2sub">按中了几条分组，从全中排到全不中。每组下面一行是 ①–⑤ 的中与不中。点卡片可以在上面看大图。</p>
+<div id="gallery"></div>
+
+<h2>四、五条之间的关系<span class="hdir" id="relDir"></span></h2>
+<div class="card"><ol class="rel" id="rel"></ol></div>
+
+<footer>裸K笔记 · 信号K线 ｜ 2026-12-07 ｜ K线为示意数据，非真实行情</footer>
+</div>
+
+<script>
+// ===== 判定口径（模糊词的量化，见页面表格）=====
+const TOL = 0.10, BIG = 0.50, EPS = 1e-9;   // TOL：开盘“接近”前收盘的容差；BIG：空头版“大幅”的门槛
+const r2 = v => Math.round(v*100)/100;
+const F = v => v.toFixed(2);
+const P = v => Math.round(v*100) + '%';
+
+// ===== 数据 =====
+// 空头版 = 多头版上下翻转：价格关于 100 对称（o/h/l/c 逐一映射，不调换开盘收盘）
+const AXIS = 200;
+const mirror = b => ({ o:r2(AXIS - b.o), h:r2(AXIS - b.l), l:r2(AXIS - b.h), c:r2(AXIS - b.c) });
+// 前三根（多头版）：一段回调里的三根小阴线，所有组合共用
+const PREV_BULL = [
+  { o:102.2, h:102.5, l:101.7, c:101.9 },
+  { o:101.9, h:102.1, l:100.7, c:101.0 },
+  { o:101.0, h:101.2, l:99.8,  c:100.0 },
+];
+// 信号K的各种长相（多头版；空头版由它翻转得到）
+const SIG_BULL = {
+  full:        { o:100.0, h:104.0, l:97.6,  c:104.0 },   // 锤形阳线，收过前三根高点
+  gapUp:       { o:102.9, h:105.3, l:101.3, c:105.3 },   // 跳空高开的锤形阳线
+  maru:        { o:100.0, h:106.0, l:99.8,  c:106.0 },   // 几乎光头光脚的大阳线
+  hamOv:       { o:100.0, h:101.6, l:98.7,  c:101.6 },   // 锤形阳线，收过前一根高点，重叠多
+  gapDn:       { o:99.4,  h:101.0, l:98.3,  c:101.0 },   // 开盘在前三根下方的锤形阳线
+  hamIn:       { o:99.9,  h:101.0, l:99.0,  c:101.0 },   // 回调区间里的锤形阳线
+  longWick:    { o:100.0, h:101.0, l:96.5,  c:101.0 },   // 下影近八成的探底回升阳线
+  smallBull:   { o:99.9,  h:101.6, l:99.8,  c:101.6 },   // 普通小阳线，收过前一根高点
+  bullIn:      { o:99.9,  h:100.9, l:99.8,  c:100.9 },   // 普通小阳线，收在前一根高点之下
+  bearHamLow:  { o:100.6, h:100.6, l:98.8,  c:99.5 },    // 收在前三根最低点之下的阴线锤形
+  bearHamIn:   { o:101.3, h:101.3, l:99.8,  c:100.4 },   // 回调区间里的阴线锤形线
+  gapUpHamOv:  { o:100.6, h:101.8, l:99.8,  c:101.8 },   // 跳空高开的小锤形阳线
+  gapUpLong:   { o:100.6, h:101.7, l:96.9,  c:101.7 },   // 跳空高开、下影近八成的回升阳线
+  bullUpWick:  { o:99.9,  h:103.0, l:99.7,  c:101.6 },   // 带长上影的小阳线
+  bearLong:    { o:101.1, h:101.1, l:98.1,  c:100.6 },   // 下影很长的阴线
+  gapUpUpWick: { o:100.6, h:103.0, l:100.3, c:101.6 },   // 跳空高开、带长上影的阳线
+  doji:        { o:100.5, h:100.8, l:100.1, c:100.5 },   // 小十字星
+};
+// 后一根的两种长相（多头版；空头版同样翻转得到）
+const GENF = {
+  strong: s => { const o = r2(s.c + 0.2), c = r2(o + 2.0); return { o, h:r2(c + 0.1), l:r2(o - 0.1), c }; },
+  doji:   s => { const r = Math.min(0.5, (s.h - s.l) - 0.2), h = r2(s.h - 0.1), l = r2(h - r), o = r2(l + 0.45*r); return { o, h, l, c:o }; },
+};
+// 32 种组合：on = 中了的条件编号；sig = 信号K；f = 后一根。两个方向共用这一张表
+const SCEN = [
+  { on:'12345', sig:'full',        f:'strong' },
+  { on:'2345',  sig:'gapUp',       f:'strong' },
+  { on:'1345',  sig:'maru',        f:'strong' },
+  { on:'1245',  sig:'hamOv',       f:'strong' },
+  { on:'1235',  sig:'full',        f:'doji' },
+  { on:'1234',  sig:'gapDn',       f:'strong' },
+  { on:'123',   sig:'gapDn',       f:'doji' },
+  { on:'124',   sig:'hamIn',       f:'strong' },
+  { on:'125',   sig:'hamOv',       f:'doji' },
+  { on:'134',   sig:'longWick',    f:'strong' },
+  { on:'135',   sig:'maru',        f:'doji' },
+  { on:'145',   sig:'smallBull',   f:'strong' },
+  { on:'234',   sig:'bearHamLow',  f:'strong' },
+  { on:'235',   sig:'gapUp',       f:'doji' },
+  { on:'245',   sig:'gapUpHamOv',  f:'strong' },
+  { on:'345',   sig:'gapUpLong',   f:'strong' },
+  { on:'12',    sig:'hamIn',       f:'doji' },
+  { on:'13',    sig:'longWick',    f:'doji' },
+  { on:'14',    sig:'bullIn',      f:'strong' },
+  { on:'15',    sig:'bullUpWick',  f:'doji' },
+  { on:'23',    sig:'bearHamLow',  f:'doji' },
+  { on:'24',    sig:'bearHamIn',   f:'strong' },
+  { on:'25',    sig:'gapUpHamOv',  f:'doji' },
+  { on:'34',    sig:'bearLong',    f:'strong' },
+  { on:'35',    sig:'gapUpLong',   f:'doji' },
+  { on:'45',    sig:'gapUpUpWick', f:'strong' },
+  { on:'1',     sig:'bullIn',      f:'doji' },
+  { on:'2',     sig:'bearHamIn',   f:'doji' },
+  { on:'3',     sig:'bearLong',    f:'doji' },
+  { on:'4',     sig:'doji',        f:'strong' },
+  { on:'5',     sig:'gapUpUpWick', f:'doji' },
+  { on:'0',     sig:'doji',        f:'doji' },
+];
+// 每种组合的一句话说明：多头版（'1'）/ 空头版（'-1'）
+const NOTE = {
+  '1': {
+    '12345': '教科书形态：锤形信号K + 强入场K，五条全中。',
+    '2345':  '跳空高开的锤形线：形态、重叠、反转、入场K都合格，只有开盘不在前收盘附近。',
+    '1345':  '几乎光头光脚的大阳线：没有下影线，但收得高、重叠少、入场K强。',
+    '1245':  '锤形线收过了前一根高点，但约六成高度落在前三根的区间里。',
+    '1235':  '信号K本身完美，下一根却是十字星内包K线：没有入场扳机。',
+    '1234':  '开盘跳到前三根下方、下探后收回，但收盘没过前一根的高点。',
+    '123':   '开盘跳到前三根下方的锤形阳线，收盘没过前一根高点；下一根是十字星内包。',
+    '124':   '回调区间里的锤形阳线：重叠六成，收盘没过前一根高点；入场K强。',
+    '125':   '锤形线收过前一根高点，但重叠约六成；下一根是十字星内包。',
+    '134':   '下影近八成的探底回升阳线：重叠少，收盘没过前一根高点；入场K强。',
+    '135':   '几乎光头光脚的大阳线，下一根是十字星内包K线。',
+    '145':   '一根普通的小阳线，整根重叠，但收过前一根高点，下一根拉出强入场K。',
+    '234':   '收在前三根最低点之下的阴线锤形：下影、重叠合格，方向是阴线；入场K强。',
+    '235':   '跳空高开的锤形线，下一根是十字星内包K线。',
+    '245':   '跳空高开的小锤形阳线，整根落在前三根区间里，收过前一根高点；入场K强。',
+    '345':   '跳空高开、下影近八成的回升阳线，收过前一根高点；入场K强。',
+    '12':    '回调区间里的锤形阳线，重叠六成，下一根是十字星内包。',
+    '13':    '下影近八成的探底回升阳线，收盘没过前一根高点；下一根是十字星内包。',
+    '14':    '普通小阳线，整根重叠，收盘没过前一根高点；下一根是强入场K。',
+    '15':    '带长上影的小阳线，收过前一根高点，大部分重叠；下一根是十字星内包。',
+    '23':    '收在前三根最低点之下的阴线锤形，下一根是十字星内包。',
+    '24':    '回调区间里的阴线锤形线，整根重叠；下一根是强入场K。',
+    '25':    '跳空高开的小锤形阳线，收过前一根高点；下一根是十字星内包。',
+    '34':    '下影很长的阴线，重叠少；下一根是强入场K。',
+    '35':    '跳空高开、下影近八成的回升阳线；下一根是十字星内包。',
+    '45':    '跳空高开、带长上影的阳线，收过前一根高点；下一根是强入场K。',
+    '1':     '只有①：一根普通小阳线，收盘没过前一根高点，下一根是十字星内包。',
+    '2':     '只有②：回调区间里的阴线锤形线，整根重叠，下一根是十字星内包。',
+    '3':     '只有③：下影很长的阴线，下一根是十字星内包。',
+    '4':     '只有④：信号K是一根小十字星，但下一根拉出强入场K。',
+    '5':     '只有⑤：跳空高开、带长上影的阳线，下一根是十字星内包。',
+    '0':     '一条都不中：十字星信号K，后面还是十字星内包。',
+  },
+  '-1': {
+    '12345': '教科书形态：流星线信号K + 强入场K，五条全中。',
+    '2345':  '跳空低开的流星线：形态、重叠、反转、入场K都合格，只有开盘不在前收盘附近。',
+    '1345':  '几乎光头光脚的大阴线：没有上影线，但收得低、重叠少、入场K强。',
+    '1245':  '流星线收在前一根低点之下，但约六成高度落在前三根的区间里。',
+    '1235':  '信号K本身完美，下一根却是十字星内包K线：没有入场扳机。',
+    '1234':  '开盘跳到前三根上方、冲高后回落，但收盘没跌破前一根的低点。',
+    '123':   '开盘跳到前三根上方的流星阴线，收盘没跌破前一根低点；下一根是十字星内包。',
+    '124':   '反弹区间里的流星阴线：重叠六成，收盘没跌破前一根低点；入场K强。',
+    '125':   '流星线收在前一根低点之下，但重叠约六成；下一根是十字星内包。',
+    '134':   '上影近八成的冲高回落阴线：重叠少，收盘没跌破前一根低点；入场K强。',
+    '135':   '几乎光头光脚的大阴线，下一根是十字星内包K线。',
+    '145':   '一根普通的小阴线，整根重叠，但收在前一根低点之下，下一根砸出强入场K。',
+    '234':   '收在前三根最高点之上的阳线倒锤线：上影、重叠合格，方向是阳线；入场K强。',
+    '235':   '跳空低开的流星线，下一根是十字星内包K线。',
+    '245':   '跳空低开的小流星阴线，整根落在前三根区间里，收在前一根低点之下；入场K强。',
+    '345':   '跳空低开、上影近八成的回落阴线，收在前一根低点之下；入场K强。',
+    '12':    '反弹区间里的流星阴线，重叠六成，下一根是十字星内包。',
+    '13':    '上影近八成的冲高回落阴线，收盘没跌破前一根低点；下一根是十字星内包。',
+    '14':    '普通小阴线，整根重叠，收盘没跌破前一根低点；下一根是强入场K。',
+    '15':    '带长下影的小阴线，收在前一根低点之下，大部分重叠；下一根是十字星内包。',
+    '23':    '收在前三根最高点之上的阳线倒锤线，下一根是十字星内包。',
+    '24':    '反弹区间里的阳线倒锤线，整根重叠；下一根是强入场K。',
+    '25':    '跳空低开的小流星阴线，收在前一根低点之下；下一根是十字星内包。',
+    '34':    '上影很长的阳线，重叠少；下一根是强入场K。',
+    '35':    '跳空低开、上影近八成的回落阴线；下一根是十字星内包。',
+    '45':    '跳空低开、带长下影的阴线，收在前一根低点之下；下一根是强入场K。',
+    '1':     '只有①：一根普通小阴线，收盘没跌破前一根低点，下一根是十字星内包。',
+    '2':     '只有②：反弹区间里的阳线倒锤线，整根重叠，下一根是十字星内包。',
+    '3':     '只有③：上影很长的阳线，下一根是十字星内包。',
+    '4':     '只有④：信号K是一根小十字星，但下一根砸出强入场K。',
+    '5':     '只有⑤：跳空低开、带长下影的阴线，下一根是十字星内包。',
+    '0':     '一条都不中：十字星信号K，后面还是十字星内包。',
+  },
+};
+const NUM = ['①','②','③','④','⑤'];
+const NAME = { '1': ['阳线过前收', '锤形下影', '重叠少', '强入场K', '反转前K'],
+               '-1': ['阴线破前收', '流星上影', '重叠少', '强入场K', '反转前K'] };
+
+// ===== 纯计算（不依赖页面）=====
+// dir = 1 多头，-1 空头。“高于 / 低于”统一写成 d*(a-b)
+function evaluate(prev, s, f, dir = 1){
+  const d = dir, up = dir > 0, p1 = prev[prev.length-1];
+  const bandTop = Math.max(...prev.map(p => p.h)), bandBot = Math.min(...prev.map(p => p.l));   // 前几根共同区间的上下沿
+  const h = s.h - s.l, bodyTop = Math.max(s.o, s.c), bodyBot = Math.min(s.o, s.c);
+  const wickFar = up ? bodyBot - s.l : s.h - bodyTop;      // 多头看下影线，空头看上影线
+  const wickNear = up ? s.h - bodyTop : bodyBot - s.l;     // 另一根影线
+  const ovTop = Math.min(s.h, bandTop), ovBot = Math.max(s.l, bandBot);
+  const ovLen = Math.max(0, ovTop - ovBot);
+  const A = [d*(s.o - p1.c) <= TOL + EPS, d*(s.c - s.o) > EPS, d*(s.c - p1.c) >= (up ? 1e-6 : BIG) - EPS];
+  const B = [wickFar/h >= 1/3 - EPS && wickFar/h <= 0.5 + EPS, wickNear/h <= 0.05 + EPS];
+  const C = [ovLen/h <= 0.5 + EPS];
+  const fh = f.h - f.l, inside = f.h <= s.h + EPS && f.l >= s.l - EPS;
+  const D = [d*(f.c - f.o) > EPS, Math.abs(f.c - f.o)/fh >= 0.6 - EPS, !inside];
+  const ext = p => (up ? p.h : p.l);                        // 多头比前K的高点，空头比前K的低点
+  const rev = prev.filter(p => d*(s.c - ext(p)) > EPS).length;
+  const E = [rev >= 1];
+  const sub = [A, B, C, D, E];
+  return { dir, up, p1, bandTop, bandBot, h, bodyTop, bodyBot, wickFar, wickNear, ovTop, ovBot, ovLen, fh, inside, rev, sub,
+           flags: sub.map(x => x.every(Boolean)) };
+}
+const flagsToKey = flags => { const k = flags.map((v, i) => v ? String(i+1) : '').join(''); return k || '0'; };
+function side(dir){
+  return { prev: dir > 0 ? PREV_BULL : PREV_BULL.map(mirror),
+           sig:  dir > 0 ? SIG_BULL : Object.fromEntries(Object.entries(SIG_BULL).map(([k, v]) => [k, mirror(v)])) };
+}
+function build(dir, d, sd){
+  sd = sd || side(dir);
+  const s = sd.sig[d.sig];
+  const f = dir > 0 ? GENF[d.f](s) : mirror(GENF[d.f](mirror(s)));
+  return { key: d.on, s, f, ev: evaluate(sd.prev, s, f, dir), note: NOTE[dir][d.on] };
+}
+
+// ===== 页面渲染 =====
+const INK = '#1f2937', MUTED = '#6b7280', UP = '#2f9e44', DN = '#e03131', BAD = '#e8590c', WICK = '#2563eb', OVC = '#7048e8';
+const SVGNS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(SVGNS, tag);
+  if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function label(parent, s, attrs){ const n = el('text', attrs, parent); n.textContent = s; return n; }
+const colorOf = b => b.c > b.o ? UP : b.c < b.o ? DN : MUTED;
+
+function candle(svg, x, b, w, y){
+  const col = colorOf(b);
+  el('line', { x1:x, x2:x, y1:y(b.h).toFixed(1), y2:y(b.l).toFixed(1), stroke:col, 'stroke-width':2, 'stroke-linecap':'round' }, svg);
+  el('rect', { x:x - w/2, y:y(Math.max(b.o, b.c)).toFixed(1), width:w, height:Math.max(1.4, y(Math.min(b.o, b.c)) - y(Math.max(b.o, b.c))).toFixed(1),
+    fill:col, 'fill-opacity':.9, stroke:col, 'stroke-width':.8 }, svg);
+}
+function bracket(svg, x, y1, y2, color, text, side){
+  el('path', { d:`M${x+5} ${y1.toFixed(1)}H${x}V${y2.toFixed(1)}H${x+5}`, fill:'none', stroke:color, 'stroke-width':1.6 }, svg);
+  label(svg, text, { x: x + (side === 'left' ? -8 : 8), y:((y1 + y2)/2 + 4).toFixed(1), 'font-size':12, 'font-weight':700, fill:color,
+    'text-anchor': side === 'left' ? 'end' : 'start' });
+}
+
+// 画一组：前三根 + 信号K + 后一根。big = 主舞台大图，否则是卡片小图
+function drawChart(box, sc, prev, big){
+  const { s, f, ev } = sc, up = ev.up;
+  const L = big ? { W:800, H:452, top:46, bottom:388, xs:[204, 296, 388, 544, 747], u:92, bw:30 }
+                : { W:206, H:134, top:10, bottom:104, xs:[26, 60, 94, 138, 182], u:52, bw:13 };
+  const bars = prev.concat([s, f]);
+  const lo = Math.min(...bars.map(b => b.l)), hi = Math.max(...bars.map(b => b.h)), pad = (hi - lo)*.08;
+  const y = p => L.top + (hi + pad - p)/(hi - lo + 2*pad)*(L.bottom - L.top);
+  const [xP3, xP2, xP1, xS, xF] = L.xs;
+  const svg = el('svg', { viewBox:`0 0 ${L.W} ${L.H}`, role:'img', 'aria-label':'前三根、信号K和后一根的K线图' }, box);
+  const bandX = xP3 - .45*L.u, bandW = xS - xP3 + .9*L.u;
+  const bandY = y(ev.bandTop).toFixed(1), bandH = (y(ev.bandBot) - y(ev.bandTop)).toFixed(1);
+
+  if (big){
+    // 信号K的底色 + 前三根共同覆盖的区间
+    el('rect', { x:xS - .42*L.u, y:L.top - 14, width:.84*L.u, height:L.bottom - L.top + 28, fill:'#fff8e1' }, svg);
+    el('rect', { x:bandX, y:bandY, width:bandW, height:bandH, fill:'#868e96', 'fill-opacity':.14 }, svg);
+    label(svg, `前三根共同覆盖的区间 ${F(ev.bandBot)} – ${F(ev.bandTop)}`, { x:bandX + 4, y:(y(ev.bandTop) - 6).toFixed(1), 'font-size':11.5, fill:MUTED });
+    // 两个参照位：前收盘、前一根的高点（空头版是低点）
+    [['前收盘', ev.p1.c], [up ? '前一根高点' : '前一根低点', up ? ev.p1.h : ev.p1.l]].forEach(([nm, p]) => {
+      el('line', { x1:14, x2:L.W - 14, y1:y(p).toFixed(1), y2:y(p).toFixed(1), stroke:MUTED, 'stroke-dasharray':'7 5', 'stroke-opacity':.75 }, svg);
+      label(svg, `${nm} ${F(p)}`, { x:100, y:(y(p) + 4).toFixed(1), 'font-size':12, fill:'#495057', 'text-anchor':'end' });
+    });
+    // 信号K的开盘价、收盘价水平线，向左延伸，方便和参照位、前几根的高点（低点）比
+    el('line', { x1:xP1 - .5*L.u, x2:xS, y1:y(s.o).toFixed(1), y2:y(s.o).toFixed(1), stroke:INK, 'stroke-dasharray':'2 4', 'stroke-opacity':.6 }, svg);
+    el('line', { x1:bandX, x2:xS, y1:y(s.c).toFixed(1), y2:y(s.c).toFixed(1), stroke:INK, 'stroke-dasharray':'2 4', 'stroke-opacity':.6 }, svg);
+  } else {
+    el('rect', { x:bandX, y:bandY, width:bandW, height:bandH, fill:'#868e96', 'fill-opacity':.18 }, svg);
+    el('rect', { x:xS - 22, y:L.top - 4, width:44, height:L.bottom - L.top + 8, fill:'#fff8e1' }, svg);
+  }
+
+  prev.forEach((b, i) => candle(svg, L.xs[i], b, L.bw, y));
+  candle(svg, xS, s, L.bw, y);
+  candle(svg, xF, f, L.bw, y);
+
+  if (big){
+    // 开盘（空心）、收盘（实心）
+    const col = colorOf(s), ex = xS - L.bw/2;
+    el('circle', { cx:ex, cy:y(s.o).toFixed(1), r:4.2, fill:'#fff', stroke:INK, 'stroke-width':1.6 }, svg);
+    el('circle', { cx:ex, cy:y(s.c).toFixed(1), r:4.2, fill:col, stroke:'#fff', 'stroke-width':1.4 }, svg);
+    // 影线括号（左）、重叠括号（右）。多头的下影线在实体下方，空头的上影线在实体上方
+    const bx = xS - L.bw/2 - 12, wf = ev.wickFar/ev.h, wn = ev.wickNear/ev.h, ov = ev.ovLen/ev.h;
+    if (wf >= .02) bracket(svg, bx, up ? y(ev.bodyBot) : y(s.h), up ? y(s.l) : y(ev.bodyTop), WICK, `${up ? '下影' : '上影'} ${P(wf)}`, 'left');
+    if (wn >= .02) bracket(svg, bx, up ? y(s.h) : y(ev.bodyBot), up ? y(ev.bodyTop) : y(s.l), WICK, `${up ? '上影' : '下影'} ${P(wn)}`, 'left');
+    if (ov > 0) bracket(svg, xS + L.bw/2 + 12, y(ev.ovTop), y(ev.ovBot), OVC, `重叠 ${P(ov)}`, 'right');
+    // 每根K的名字
+    [['前第3根', xP3], ['前第2根', xP2], ['前一根', xP1], ['信号K', xS], ['后一根', xF]].forEach(([nm, x]) =>
+      label(svg, nm, { x, y:L.bottom + 26, 'font-size':12.5, 'font-weight': nm === '信号K' ? 700 : 400, fill: nm === '信号K' ? INK : MUTED, 'text-anchor':'middle' }));
+    const ok4 = ev.flags[3];
+    label(svg, ok4 ? '强入场K ✓' : '十字星内包 ✗', { x:xF, y:L.bottom + 46, 'font-size':12.5, 'font-weight':700, fill: ok4 ? UP : BAD, 'text-anchor':'middle' });
+  }
+  return svg;
+}
+
+// 逐条判定的文字（两个方向通用）
+function detail(sc){
+  const { s, f, ev } = sc, up = ev.up, p1 = ev.p1;
+  const gap = Math.abs(s.o - p1.c), drop = p1.c - s.c, flat = Math.abs(s.c - s.o) < 0.005;
+  const A = ev.sub[0], D = ev.sub[3];
+  return [
+    [ A[0] ? `开盘 ${F(s.o)}，不${up ? '高于' : '低于'}前收盘 ${F(p1.c)}` : `开盘 ${F(s.o)}，${up ? '高出' : '低于'}前收盘 ${F(gap)}（${up ? '跳空高开' : '跳空低开'}）`,
+      A[1] ? `收盘 ${F(s.c)} ${up ? '高于' : '低于'}开盘 ${F(s.o)}` : flat ? '开盘等于收盘（十字星）' : `收盘 ${F(s.c)} 不${up ? '高于' : '低于'}开盘 ${F(s.o)}（${up ? '阴线' : '阳线'}）`,
+      up ? (A[2] ? `收盘 ${F(s.c)} 高于前收盘 ${F(p1.c)}` : `收盘 ${F(s.c)} 不高于前收盘 ${F(p1.c)}`)
+         : (A[2] ? `收盘 ${F(s.c)}，比前收盘 ${F(p1.c)} 低 ${F(drop)}（0.50 以上算大幅）`
+                 : drop > 0 ? `收盘 ${F(s.c)}，只比前收盘 ${F(p1.c)} 低 ${F(drop)}（不到 0.50）` : `收盘 ${F(s.c)}，不低于前收盘 ${F(p1.c)}`) ],
+    [ `${up ? '下影线' : '上影线'} ${P(ev.wickFar/ev.h)}（要求 33%–50%）`, `${up ? '上影线' : '下影线'} ${P(ev.wickNear/ev.h)}（不超过 5% 算短）` ],
+    [ `和前三根重叠 ${P(ev.ovLen/ev.h)}（不超过一半算少）` ],
+    [ D[0] ? `后一根是${up ? '阳线' : '阴线'}` : `后一根是${up ? '阴线' : '阳线'}（开盘等于收盘，十字星）`,
+      `实体占 ${P(Math.abs(f.c - f.o)/ev.fh)}（要求 60% 以上）`,
+      ev.inside ? '高低点都在信号K之内（内包）' : (up ? '最高价越过信号K（不是内包）' : '最低价跌破信号K（不是内包）') ],
+    [ ev.rev >= 1 ? `收盘 ${F(s.c)} ${up ? '高于' : '低于'}前 ${ev.rev} 根的${up ? '高点' : '低点'}` : `收盘 ${F(s.c)}，没${up ? '高过前一根的高点' : '低过前一根的低点'} ${F(up ? p1.h : p1.l)}` ],
+  ];
+}
+const circled = key => key === '0' ? '一条不中' : [...key].map(k => NUM[+k - 1]).join('');
+
+// 第四部分：五条之间的关系（按方向生成，例子里的数字取自数据）
+function relationsHtml(sc, dir){
+  const up = dir > 0, g = sc.find(x => x.key === '123');
+  const open = F(g.s.o), edge = F(up ? g.ev.bandBot : g.ev.bandTop);
+  const r1 = up
+    ? '收盘只要高于前一根的高点，就一定高于它的收盘。所以⑤成立时，①只剩下“开盘”一件事要查。'
+    : `收盘只要低于前一根的低点，就一定低于它的收盘，而且低过的幅度至少等于前一根“收盘到最低点”的距离（例子里是 ${F(g.ev.p1.c - g.ev.p1.l)}，远超 0.50 的“大幅”线）。所以⑤成立时，①只剩下“开盘”一件事要查。`;
+  const eg1 = up ? '（跳空高开的锤形线：⑤中了，①只差开盘）' : '（跳空低开的流星线：⑤中了，①只差开盘）';
+  const shape = up ? '下影线长、上影线短的K线' : '上影线长、下影线短的K线';
+  const eg2 = up ? '（阴线锤形线，②照样成立）' : '（阳线倒锤线，②照样成立）';
+  const body = up ? '阳线' : '阴线';
+  const r3 = up
+    ? '下影线占去 ⅓–½ 的高度，它留在区间里就算重叠。阳线的上半截是实体，想伸到区间外，要么收盘越过前三根的最高点（这就满足了⑤），要么开盘跌到前三根最低点附近或更低。所以①②③同时成立而⑤不成立的，开盘必然在前三根最低点附近或更低。'
+    : '上影线占去 ⅓–½ 的高度，它留在区间里就算重叠。阴线的下半截是实体，想伸到区间外，要么收盘跌破前三根的最低点（这就满足了⑤），要么开盘升到前三根最高点附近或更高。所以①②③同时成立而⑤不成立的，开盘必然在前三根最高点附近或更高。';
+  const cmp = up ? `（后者开盘 ${open}，低于前三根最低点 ${edge}）` : `（后者开盘 ${open}，高于前三根最高点 ${edge}）`;
+  return `
+  <li><b>⑤ 已经包含了①的后半句。</b>${r1}
+    <button class="jump" data-on="2345">看 ②③④⑤</button>${eg1}</li>
+  <li><b>②不分方向。</b>${shape}，阴线阳线都行；方向是①定的。
+    <button class="jump" data-on="2">看 只有②</button>${eg2}</li>
+  <li><b>② + ③ 对${body}会逼出⑤。</b>③要求信号K至少一半的高度在前三根区间之外。${r3}
+    <button class="jump" data-on="1245">看 ①②④⑤</button> 对比 <button class="jump" data-on="123">看 ①②③</button>${cmp}</li>
+  <li><b>④ 管的是下一根，和信号K自己的形态无关。</b>任何一组信号K，后面都可能跟强入场K，也可能跟十字星内包K线。
+    <button class="jump" data-on="12345">看 五条全中</button> 对比 <button class="jump" data-on="1235">看 ①②③⑤</button>（同一根信号K）</li>`;
+}
+
+function initPage(){
+  const $ = id => document.getElementById(id);
+  const SD = { 1: side(1), '-1': side(-1) };
+  const SC = { 1: SCEN.map(d => build(1, d, SD[1])), '-1': SCEN.map(d => build(-1, d, SD[-1])) };
+  let dir = 1;
+  const current = [true, true, true, true, true];       // 五个开关的状态，切换方向时保留
+  const keyOf = () => current.map((v, i) => v ? String(i+1) : '').join('') || '0';
+
+  // ===== 主舞台：五个开关 =====
+  const toggles = $('toggles');
+  const tgBtns = [0, 1, 2, 3, 4].map(i => {
+    const b = document.createElement('button');
+    b.className = 'tg'; b.type = 'button'; b.setAttribute('aria-pressed', 'true');
+    b.addEventListener('click', () => { current[i] = !current[i]; render(false); });
+    toggles.appendChild(b);
+    return b;
+  });
+  function render(scroll){
+    const key = keyOf(), sc = SC[dir].find(x => x.key === key), up = dir > 0;
+    tgBtns.forEach((b, i) => {
+      b.innerHTML = `<span class="num">${NUM[i]}</span> ${NAME[dir][i]}`;
+      b.classList.toggle('on', current[i]); b.setAttribute('aria-pressed', String(current[i]));
+      b.title = `${NUM[i]} ${NAME[dir][i]}：${current[i] ? '中' : '不中'}`;
+    });
+    const n = key === '0' ? 0 : key.length;
+    $('cur').innerHTML = `当前组合（${up ? '多头' : '空头'}）：<b>${circled(key)}</b>（中 ${n} 条）—— ${sc.note}`;
+    const stage = $('stage'); stage.textContent = ''; drawChart(stage, sc, SD[dir].prev, true);
+    const det = detail(sc);
+    $('panel').innerHTML = det.map((lines, i) => {
+      const ok = sc.ev.flags[i];
+      return `<div class="row ${ok ? '' : 'off'}"><div class="rh"><span class="num">${NUM[i]}</span><b>${NAME[dir][i]}</b>
+        <span class="verdict ${ok ? 'ok' : 'no'}">${ok ? '✓ 中' : '✗ 不中'}</span></div>
+        <ul>${lines.map((t, k) => `<li>${t}<i class="m ${sc.ev.sub[i][k] ? 'ok' : 'no'}">${sc.ev.sub[i][k] ? '✓' : '✗'}</i></li>`).join('')}</ul></div>`;
+    }).join('');
+    document.querySelectorAll('#gallery .k').forEach(k => k.classList.toggle('on', k.dataset.on === key));
+    if (scroll){
+      const top = $('stageTop');
+      top.style.scrollMarginTop = (document.querySelector('.dirbar').offsetHeight + 14) + 'px';   // 别让吸顶的方向条盖住标题
+      top.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+  }
+  function jump(key){
+    current.fill(false);
+    if (key !== '0') [...key].forEach(k => { current[+k - 1] = true; });
+    render(true);
+  }
+  $('rel').addEventListener('click', e => { const b = e.target.closest('.jump'); if (b) jump(b.dataset.on); });
+
+  // ===== 组合全景 =====
+  const TIER = { 5:'五条全中 · 1 种', 4:'中四条 · 5 种（各缺一条）', 3:'中三条 · 10 种', 2:'中两条 · 10 种', 1:'中一条 · 5 种', 0:'一条不中 · 1 种' };
+  function buildGallery(){
+    const gallery = $('gallery'); gallery.textContent = '';
+    [5, 4, 3, 2, 1, 0].forEach(n => {
+      const card = document.createElement('div'); card.className = 'card';
+      card.innerHTML = `<h3>${TIER[n]}</h3>`;
+      const grid = document.createElement('div'); grid.className = 'grid'; card.appendChild(grid);
+      SC[dir].filter(sc => (sc.key === '0' ? 0 : sc.key.length) === n).sort((a, b) => b.key.localeCompare(a.key)).forEach(sc => {
+        const k = document.createElement('div');
+        k.className = 'k'; k.tabIndex = 0; k.setAttribute('role', 'button'); k.dataset.on = sc.key;
+        k.setAttribute('aria-label', `组合 ${circled(sc.key)}，点开看大图`);
+        k.innerHTML = `<div class="fig"></div><div class="st">${sc.ev.flags.map((v, i) => `<span class="s ${v ? 'ok' : 'no'}">${NUM[i]}</span>`).join('')}</div><p>${sc.note}</p><p class="go">点开看大图</p>`;
+        drawChart(k.querySelector('.fig'), sc, SD[dir].prev, false);
+        k.addEventListener('click', () => jump(sc.key));
+        k.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(sc.key); } });
+        grid.appendChild(k);
+      });
+      gallery.appendChild(card);
+    });
+  }
+  function buildRelations(){
+    $('rel').innerHTML = relationsHtml(SC[dir], dir);
+    const t = dir > 0 ? '多头' : '空头';
+    $('galDir').textContent = `（${t}）`; $('relDir').textContent = `（${t}）`;
+  }
+
+  // ===== 方向开关 =====
+  const applyDir = d => document.querySelectorAll('#dirsw button').forEach(x => {
+    const on = +x.dataset.dir === d; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on));
+  });
+  document.querySelectorAll('#dirsw button').forEach(b => b.addEventListener('click', () => {
+    if (+b.dataset.dir === dir) return;
+    dir = +b.dataset.dir; applyDir(dir);
+    buildGallery(); buildRelations(); render(false);
+  }));
+
+  // 网址后面带 #bear 时直接打开空头版
+  if (/bear/i.test(location.hash)) dir = -1;
+  applyDir(dir);
+  buildGallery(); buildRelations(); render(false);
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = { AXIS, mirror, PREV_BULL, SIG_BULL, GENF, SCEN, NOTE, NAME, evaluate, flagsToKey, side, build, TOL, BIG, EPS };
+if (typeof document !== 'undefined') initPage();
+</script>
+</body>
+</html>
