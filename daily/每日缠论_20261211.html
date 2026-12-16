@@ -549,7 +549,7 @@ async function load(){
         [{p:2.819,col:"#8b949e",lab:"2.819 上沿",side:"r"},{p:2.742,col:"#f0b90b",lab:"2.742"},{p:2.602,col:"#f6465d",lab:"2.602 新低",w:1.6}]]
     ];
     await Promise.all(symCfg.map(async([id,sym,pNow,dec,title,lines])=>{
-      const ks=await fetchK2(sym,"4h",T("2026-11-15T00:00:00+08:00"),FREEZE,150);
+      const ks=await fetchK2(sym,"4h",T("2026-11-21T00:00:00+08:00"),FREEZE,150);
       const st=makeStruct(ks);
       draw(id,ks,[],{title,H:290,now:pNow,dec,lines,macd:st.macd,struct:st.struct});
     }));
